@@ -701,6 +701,18 @@ Camille</textarea>
         </div>
         <div><div class="tile-sub">À distance</div><div class="tile-main">DÉFI CAMÉRA</div></div>
       </button>
+
+      <!-- Ballon fou -->
+      <button class="game-tile" data-game="ballon" style="--accent-tile:#f472b6;--glow:rgba(244,114,182,0.4)">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="9" rx="6" ry="7"/>
+            <path d="M10.5 16h3l-1.5 2z"/>
+            <path d="M12 18c0 2 -2 3 -2 4"/>
+          </svg>
+        </div>
+        <div><div class="tile-sub">Party</div><div class="tile-main">BALLON FOU</div></div>
+      </button>
     </div>
     <p class="foot-note" id="lastNight"></p>
       <p class="foot-note credit">Conçu par Noha</p>
@@ -869,6 +881,7 @@ const GAME_NAMES = {
   chrono: "5 secondes chrono",
   prefere: "Tu préfères",
   deficam: "Défi caméra",
+  ballon: "Ballon fou",
   undercover: "Undercover"
 };
 
@@ -2723,7 +2736,7 @@ function recordUcBoard() {
 }
 
 /* Soirées type : choisissent les jeux affichés */
-const ALL_MODES = ["aov","ouinon","jamais","quizz","prefere","susceptible","chrono","sport","undercover","deficam"];
+const ALL_MODES = ["aov","ouinon","jamais","quizz","prefere","susceptible","chrono","sport","undercover","deficam","ballon"];
 const PRESETS = {
   potes: ALL_MODES,
   couple: ["aov","jamais","prefere","quizz","ouinon"],
@@ -3447,6 +3460,9 @@ function allowedPool(pool) {
 }
 
 const NO_CARD = "Plus de carte avec les thèmes choisis. Retire un thème dans « Thèmes à éviter ».";
+
+/* Mode Ballon fou : défis rigolos avec des ballons */
+DECKS.ballon = { amis: ["Garde un ballon en l'air pendant 10 secondes sans le toucher avec les mains.", "Coince un ballon entre tes genoux et fais le tour de la pièce.", "Fais éclater un ballon avec ta main la moins habile, en 3 essais maximum.", "Parle avec la voix d'un dessin animé jusqu'à la fin de ton prochain tour.", "Passe un ballon de genou en genou jusqu'à la personne suivante, sans l'aide des mains.", "Gonfle un ballon, lâche-le sans le nouer, et annonce le score en plein vol.", "Fais un discours présidentiel avec un ballon posé sur la tête.", "Fais tenir un ballon sur ton nez pendant 5 secondes.", "Chante une chanson entière avec un ballon coincé sous le bras, sans le lâcher.", "Fais une danse de la victoire avec deux ballons, un dans chaque main.", "Prends un ballon comme micro et fais la pire imitation d'un présentateur télé.", "Lance un ballon à la personne de ton choix : elle doit le rattraper avec le coude.", "Fais une passe de ballon sans les mains à deux personnes, dans le même tour.", "Écris un compliment sur un ballon au feutre, puis lis-le à voix haute.", "Reste sur une jambe pendant que tu tiens un ballon sur la tête.", "Gonfle un ballon en 15 secondes en imitant le bruit de ton voisin.", "Fais tourner un ballon sur ton doigt pendant 20 secondes.", "Donne un prénom à un ballon et appelle-le par son nom pendant deux tours.", "Fais une bataille de ballons : celui qui rattrape le ballon choisit ton prochain défi.", "Lance un ballon en l'air et réponds à la question suivante avant qu'il retombe."] };
 
 /* Contenu débloqué par code : uniquement pour cette visite (rien n'est sauvegardé) */
 let extraUnlocked = false;
