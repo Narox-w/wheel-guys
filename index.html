@@ -3321,13 +3321,35 @@ const MERGE_QUESTIONS_4 = {
 
 /* Accessibilité v32 : lecture à voix haute et contraste renforcé */
 const READ_LANG = { fr: "fr-FR", es: "es-ES", it: "it-IT", en: "en-US", de: "de-DE", ru: "ru-RU", pt: "pt-PT", zh: "zh-CN", ar: "ar-SA", hi: "hi-IN", ja: "ja-JP" };
+/* Choisit la voix la plus naturelle disponible sur l'appareil (voix « améliorées » ou « premium » en priorité) */
+function pickReadVoice(lang) {
+  let list = [];
+  try { list = speechSynthesis.getVoices() || []; } catch (_) { return null; }
+  const base = lang.slice(0, 2).toLowerCase();
+  const same = list.filter(v => (v.lang || "").toLowerCase().replace("_", "-").startsWith(base));
+  if (!same.length) return null;
+  const score = v => {
+    const n = v.name || "";
+    let sc = 0;
+    if (/premium|enhanced|amélior|neural|natural|siri/i.test(n)) sc += 10;
+    if (/google|microsoft/i.test(n)) sc += 5;
+    if (v.localService === false) sc += 2;
+    if ((v.lang || "").toLowerCase().replace("_", "-") === lang.toLowerCase()) sc += 1;
+    return sc;
+  };
+  return same.slice().sort((a, b) => score(b) - score(a))[0];
+}
 if (!("speechSynthesis" in window)) $("readBtn").classList.add("hidden");
 $("readBtn").onclick = () => {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance($("promptText").textContent);
-    u.lang = READ_LANG[curLang] || "fr-FR";
-    u.rate = 0.95;
+    const lang = READ_LANG[curLang] || "fr-FR";
+    u.lang = lang;
+    u.rate = 0.92;
+    u.pitch = 1;
+    const v = pickReadVoice(lang);
+    if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch (_) {}
 };
