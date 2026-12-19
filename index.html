@@ -1913,6 +1913,7 @@ function syncTiles() {
     const g = t.dataset.game;
     const min = GAME_MIN[g] || 2;
     let show = n >= min && !hiddenModes().includes(g);
+    if (state.version === "couple" && n !== 2) show = false;
     if (g === "deficam" && isPres) show = false;
     t.classList.toggle("hidden", !show);
     if (n < min && !(g === "deficam" && isPres)) masked.push(`${GAME_NAMES[g]} (${min} joueurs min)`);
@@ -1922,6 +1923,7 @@ function syncTiles() {
   shown.forEach((t, i) => { t.style.gridColumn = (shown.length % 2 === 1 && i === shown.length - 1) ? "span 2" : ""; });
   const hint = $("tileHint");
   if (n < 2) hint.textContent = "Ajoute au moins 2 joueurs pour voir les jeux.";
+  else if (state.version === "couple" && n !== 2) hint.textContent = "Le mode « En couple » se joue à deux. À 3 ou 4, choisis « Potes / Soirée » ou « Famille ».";
   else if (masked.length) hint.textContent = `Avec ${n} joueurs, certains jeux sont masqués : ${masked.join(", ")}.`;
   else hint.textContent = "";
 }
