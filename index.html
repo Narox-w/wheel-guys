@@ -2210,6 +2210,11 @@ $("startBtn").onclick = () => {
     $("playersErr").textContent = "Ajoute au moins 2 joueurs.";
     return;
   }
+  if (state.version === "couple" && names.length !== 2) {
+    $("playersModal").classList.remove("hidden");
+    $("playersErr").textContent = "Le mode « En couple » se joue à deux. À 3 ou 4, choisis « Potes / Soirée » ou « Famille ».";
+    return;
+  }
   state.players = names.slice(0, 12);
   sfx("start");
   state.custom = $("customInput").value.split("\n").map(s => s.trim()).filter(Boolean);
