@@ -77,7 +77,15 @@
   "Je n'ai jamais pris le même chemin deux jours de suite sans y penser.",
   "Je n'ai jamais porté des chaussettes dépareillées en sortant.",
   "Je n'ai jamais appris une langue étrangère en entier.",
-  "Je n'ai jamais raconté une blague qui a fait un flop total."
+  "Je n'ai jamais raconté une blague qui a fait un flop total.",
+  "Je n'ai jamais raconté la même histoire à table deux fois.",
+  "Je n'ai jamais oublié l'anniversaire d'un cousin.",
+  "Je n'ai jamais dormi pendant un repas de famille.",
+  "Je n'ai jamais appelé ma mère juste pour dire bonjour.",
+  "Je n'ai jamais fait de tricot ou de couture.",
+  "Je n'ai jamais mangé la part de gâteau de quelqu'un d'autre.",
+  "Je n'ai jamais accompagné mes parents au marché un samedi matin.",
+  "Je n'ai jamais pris de photo de la famille sans que personne ne soit prêt."
  ],
  "FAM.jamais.presentiel": [
   "Je n'ai jamais fait semblant d'aimer un cadeau.",
@@ -103,7 +111,15 @@
   "Je n'ai jamais pris le même chemin deux jours de suite sans y penser.",
   "Je n'ai jamais porté des chaussettes dépareillées en sortant.",
   "Je n'ai jamais appris une langue étrangère en entier.",
-  "Je n'ai jamais raconté une blague qui a fait un flop total."
+  "Je n'ai jamais raconté une blague qui a fait un flop total.",
+  "Je n'ai jamais raconté la même histoire à table deux fois.",
+  "Je n'ai jamais oublié l'anniversaire d'un cousin.",
+  "Je n'ai jamais dormi pendant un repas de famille.",
+  "Je n'ai jamais appelé ma mère juste pour dire bonjour.",
+  "Je n'ai jamais fait de tricot ou de couture.",
+  "Je n'ai jamais mangé la part de gâteau de quelqu'un d'autre.",
+  "Je n'ai jamais accompagné mes parents au marché un samedi matin.",
+  "Je n'ai jamais pris de photo de la famille sans que personne ne soit prêt."
  ],
  "FAM.ouinon.distance": [
   "Est-ce que tu as déjà dormi dans une tente ?",
@@ -127,7 +143,15 @@
   "Est-ce que tu as déjà été en retard à ton propre anniversaire ?",
   "Est-ce que tu regardes les génériques de fin de film ?",
   "Est-ce que tu as déjà pris un bain plutôt qu'une douche ce mois-ci ?",
-  "Est-ce que tu as déjà fait une fête surprise ?"
+  "Est-ce que tu as déjà fait une fête surprise ?",
+  "Est-ce que tu as déjà fait un repas de famille de plus de dix personnes ?",
+  "Est-ce que tu sais faire une recette de famille par cœur ?",
+  "Est-ce que tu as déjà aidé quelqu'un à déménager ?",
+  "Est-ce que tu as déjà gardé un petit frère ou une petite sœur ?",
+  "Est-ce que tu connais l'histoire de la maison de tes grands-parents ?",
+  "Est-ce que tu as déjà fait un pique-nique en famille sous la pluie ?",
+  "Est-ce que tu as déjà offert un cadeau fait main à un parent ?",
+  "Est-ce que tu as déjà découvert un vieil album de photos qui t'a fait pleurer ?"
  ],
  "FAM.ouinon.presentiel": [
   "Est-ce que tu as déjà dormi dans une tente ?",
@@ -151,7 +175,15 @@
   "Est-ce que tu as déjà été en retard à ton propre anniversaire ?",
   "Est-ce que tu regardes les génériques de fin de film ?",
   "Est-ce que tu as déjà pris un bain plutôt qu'une douche ce mois-ci ?",
-  "Est-ce que tu as déjà fait une fête surprise ?"
+  "Est-ce que tu as déjà fait une fête surprise ?",
+  "Est-ce que tu as déjà fait un repas de famille de plus de dix personnes ?",
+  "Est-ce que tu sais faire une recette de famille par cœur ?",
+  "Est-ce que tu as déjà aidé quelqu'un à déménager ?",
+  "Est-ce que tu as déjà gardé un petit frère ou une petite sœur ?",
+  "Est-ce que tu connais l'histoire de la maison de tes grands-parents ?",
+  "Est-ce que tu as déjà fait un pique-nique en famille sous la pluie ?",
+  "Est-ce que tu as déjà offert un cadeau fait main à un parent ?",
+  "Est-ce que tu as déjà découvert un vieil album de photos qui t'a fait pleurer ?"
  ],
  "FAM.susceptible": [
   "Qui pourrait oublier son propre mot de passe ?",
@@ -177,7 +209,19 @@
   "Qui pourrait finir le plus de bonbons d'un paquet sans s'arrêter ?",
   "Qui pourrait oublier où il a garé la voiture ?",
   "Qui pourrait raconter une histoire drôle qui finit mal ?",
-  "Qui pourrait dire le plus de mots de moins de quatre lettres en une minute ?"
+  "Qui pourrait dire le plus de mots de moins de quatre lettres en une minute ?",
+  "Qui pourrait se perdre dans un supermarché ?",
+  "Qui pourrait répondre « oui » à toutes les propositions de la famille ?",
+  "Qui pourrait gagner une partie de cartes sans regarder son jeu ?",
+  "Qui pourrait ronfler le plus fort pendant la sieste ?",
+  "Qui pourrait proposer une promenade sous la pluie ?",
+  "Qui pourrait faire rire grand-mère avec une blague ?",
+  "Qui pourrait oublier le sel dans la cuisine ?",
+  "Qui pourrait retenir le nom de tous les voisins ?",
+  "Qui pourrait réparer le wifi tout seul ?",
+  "Qui pourrait préparer le gâteau d'anniversaire sans recette ?",
+  "Qui pourrait rater la photo de famille ?",
+  "Qui pourrait sortir en premier de la voiture pour arriver à l'heure ?"
  ],
  "FAM.prefere": [
   "Tu préfères : des vacances à la montagne OU au bord de la mer ?",
@@ -203,17 +247,32 @@
   "Tu préfères : des vacances au ski OU à la plage ?",
   "Tu préfères : garder un secret de famille OU révéler un secret d'ami ?",
   "Tu préfères : être connu pour ton humour OU pour ta gentillesse ?",
-  "Tu préfères : un film d'aventure OU un documentaire animalier ?"
+  "Tu préfères : un film d'aventure OU un documentaire animalier ?",
+  "Tu préfères : des repas en famille tous les jours OU des repas en famille une fois par mois ?",
+  "Tu préfères : partir en vacances avec toute la famille OU seul(e) pendant une semaine ?",
+  "Tu préfères : dormir chez mamie OU accueillir tout le monde chez toi ?",
+  "Tu préfères : des fêtes sans fin OU des soirées calmes en famille ?",
+  "Tu préfères : avoir un frère ou une sœur jumelle OU un cousin qui te suit partout ?",
+  "Tu préfères : des photos de famille en noir et blanc OU en couleur ?",
+  "Tu préfères : une recette de grand-mère OU une recette inventée par toi ?",
+  "Tu préfères : jouer à un jeu de société OU regarder un film ensemble ?",
+  "Tu préfères : un déjeuner dominical OU un goûter sur la terrasse ?",
+  "Tu préfères : des surprises d'anniversaire OU des cadeaux prévus à l'avance ?",
+  "Tu préfères : habiter avec tes parents à vie OU vivre seul(e) loin d'eux ?",
+  "Tu préfères : être le plus ordonné de la famille OU le plus créatif ?"
  ],
  "FAM.chrono": [
-  "Nomme un fruit qui commence par la lettre M.",
   "Cite trois animaux qui vivent dans la mer.",
   "Dis le nom d'une couleur qui n'est pas dans l'arc-en-ciel.",
   "Donne le nom d'une capitale européenne.",
   "Dis un film d'animation que tu as vu.",
   "Nomme un instrument de musique à cordes.",
-  "Dis un mot de cinq lettres qui finit par E.",
-  "Cite un sport qui se joue avec une raquette."
+  "Cite un sport qui se joue avec une raquette.",
+  "Dis un plat qu'on mange à Noël.",
+  "Nomme un jeu de société pour toute la famille.",
+  "Donne le nom d'un fruit qui se mange l'hiver.",
+  "Dis le nom d'un animal de compagnie.",
+  "Nomme une chanson que tout le monde connaît."
  ],
  "FAM.deficam.distance": [
   "Montre la chose la plus ancienne de ton sac.",
@@ -223,7 +282,13 @@
   "Montre le fond d'écran de ton téléphone.",
   "Fais un tour complet de ta pièce en filmant le plafond.",
   "Chante la première phrase de ta chanson préférée, façon opéra.",
-  "Montre le dernier truc que tu as acheté en ligne."
+  "Montre le dernier truc que tu as acheté en ligne.",
+  "Montre la photo de famille la plus ancienne de ton téléphone.",
+  "Montre le plat que ta grand-mère cuisine le mieux, en le décrivant.",
+  "Fais une imitation de ton parent préféré, en 10 secondes.",
+  "Montre le jouet de ton enfance que tu gardes encore.",
+  "Lis un message d'un membre de ta famille à voix haute, face caméra.",
+  "Montre ton endroit préféré pour te reposer à la maison."
  ],
  "DECKS.jamais.couple.hot": [
   "Je n'ai jamais rêvé de toi pendant une journée de travail.",
