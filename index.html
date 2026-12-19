@@ -2171,6 +2171,15 @@ function levelPool(ver, lvl, kind, min) {
   }
   return out;
 }
+// Niveau demandé d'abord, puis les niveaux plus doux, jusqu'à 12 cartes au moins (sans doublons)
+function stackLevels(getArr) {
+  const out = [];
+  for (let j = LVL_ORDER.indexOf(state.level); j >= 0 && out.length < 12; j--) {
+    const arr = getArr(LVL_ORDER[j]);
+    if (Array.isArray(arr)) arr.forEach(x => { if (!out.includes(x)) out.push(x); });
+  }
+  return out;
+}
 function getPool(kind) {
   const g = state.game;
   const s = state.setting === "presentiel" ? "presentiel" : "distance";
@@ -2189,18 +2198,18 @@ function getPool(kind) {
     const pool = lv[kind] || lv.verite;
     return pool && pool.length ? pool : ver.soft[kind];
   }
-  if (g === "sport") return DECKS.sport[s][lvl] || DECKS.sport[s].soft;
+  if (g === "sport") { const m = stackLevels(l => DECKS.sport[s][l]); return m.length ? m : DECKS.sport[s].soft; }
   if (g === "quizz") return fam ? FAM.quizz : DECKS.quizz;
   if (fam && FAM[g]) return Array.isArray(FAM[g]) ? FAM[g] : (FAM[g][s] || FAM[g].distance);
   if (couple && DECKS[g] && DECKS[g].couple) {
-    const arr = DECKS[g].couple[lvl];
-    return arr && arr.length ? arr : DECKS[g].couple.soft;
+    const m = stackLevels(l => DECKS[g].couple[l]);
+    return m.length ? m : DECKS[g].couple.soft;
   }
   if (DECKS[g] && DECKS[g].amis) {
     const am = DECKS[g].amis;
     if (Array.isArray(am)) return am;
-    const pick = am[lvl];
-    return pick && pick.length ? pick : am.soft;
+    const m = stackLevels(l => am[l]);
+    return m.length ? m : am.soft;
   }
   if (Array.isArray(DECKS[g])) return DECKS[g];
   return DECKS.jamais.amis;
@@ -3335,6 +3344,23 @@ const MERGE_QUESTIONS_4 = {
     keys.shift(); for (const k of keys) node = node && node[k];
     if (!Array.isArray(node)) { console.warn('Deck introuvable :', path); continue; }
     for (const q of items) if (!node.includes(q)) node.push(q);
+  }
+})();
+
+
+/* Action ou Vérité, couple, niveau Extrême : 25 cartes par réglage (sans contenu sexuel explicite) */
+const MERGE_QUESTIONS_5 = {
+  "DECKS.aov.distance.couple.extreme.action": ["Envoie-moi un vocal de trente secondes où tu me dis ce que tu n'arrives pas à écrire.", "Appelle-moi et chante-moi le refrain de notre chanson, même faux.", "Envoie-moi une photo de l'endroit où tu es, et dis-moi ce qu'on y ferait ensemble.", "Écris-moi trois raisons pour lesquelles tu m'as choisi, sans les relire.", "Envoie-moi le message que tu rêves de m'écrire mais que tu n'envoies jamais.", "Fais un vocal de vingt secondes où tu décris ce que tu ferais si on était ensemble là.", "Envoie-moi une citation qui te fait penser à nous, et explique-la-moi.", "Dis-moi au téléphone le moment où tu as eu le plus envie de me voir.", "Envoie-moi une vidéo de toi qui me dit bonne nuit, sans rien ajouter.", "Dis-moi à l'oral ce qui te fait peur dans notre histoire, puis ce qui te rassure.", "Envoie-moi une liste de cinq choses que tu veux qu'on fasse dès qu'on se retrouve.", "Appelle-moi et lis-moi ton message le plus vulnérable.", "Fais un vocal de trente secondes où tu imites ma voix quand tu me manques.", "Écris-moi une question que tu n'oses pas poser, puis réponds-y toi-même.", "Envoie-moi une photo de toi qui me fait sourire, sans la retoucher.", "Dis-moi trois mots qui décrivent le mieux notre distance, en étant honnête.", "Fais un vocal de vingt secondes où tu racontes ta journée comme un film.", "Envoie-moi un message qui commence par « Si on était ensemble maintenant… » et finis-le.", "Dis-moi ce qui t'a le plus manqué de nous cette semaine.", "Appelle-moi et fais le compte à rebours jusqu'à notre prochain rendez-vous.", "Envoie-moi une chanson qui dit ce que tu ressens, sans commentaire.", "Écris une phrase pour le jour où on se retrouvera, et envoie-la-moi maintenant.", "Dis-moi à voix haute ce que tu aimerais que je te dise ce soir.", "Fais un vocal de quinze secondes où tu prononces mon prénom le plus tendrement possible.", "Raconte-moi un moment de la semaine où tu as pensé à moi sans raison."],
+  "DECKS.aov.presentiel.couple.extreme.action": ["Regarde-moi dans les yeux pendant 30 secondes, sans rire et sans parler.", "Dis-moi un compliment précis sur la façon dont tu me regardes quand je ne te vois pas.", "Fais-moi un massage des épaules pendant une minute, sans rien dire.", "Choisis une chanson qui te fait penser à nous et danse-la avec moi pendant 20 secondes.", "Raconte ta première impression de moi, mot pour mot, avec la voix la plus sérieuse possible.", "Tiens-moi la main en silence pendant une minute, les yeux fermés.", "Murmure-moi à l'oreille trois choses que tu aimes chez moi.", "Imite la façon dont je te dis bonjour le matin, sans exagérer.", "Pose ta tête sur mon épaule et attends que je te dise une vérité sur nous.", "Fais une déclaration d'amour à un objet de cette pièce, avec conviction.", "Enlace-moi et compte jusqu'à vingt à voix basse.", "Choisis le petit geste que je fais et qui te fait sourire, et fais-le-moi.", "Dis-moi le moment de la semaine où tu penses le plus à moi.", "Dépose un baiser sur mon front, puis dis-moi ce que ça te fait.", "Décris notre soirée idéale en trente secondes, sans regarder ton téléphone.", "Dis-moi ce que tu as ressenti la dernière fois qu'on s'est disputés, en étant honnête.", "Lis à voix haute le dernier message que tu m'as envoyé, avec le ton exact que tu avais.", "Devine une chose que je n'ai jamais dite sur moi, puis dis-moi si tu as raison.", "Fais semblant de me présenter à tes parents, avec la pire blague possible.", "Chuchote-moi le souvenir le plus embarrassant qu'on a vécu ensemble.", "Fais-moi rire en vingt secondes, sans me toucher.", "Choisis une petite chose que tu veux qu'on fasse demain, et explique pourquoi maintenant.", "Pendant trente secondes, ne me parle qu'avec des compliments.", "Dis-moi quelle part de notre couple tu voudrais garder pour toujours.", "Rejoue notre premier rendez-vous, avec moi en rôle principal."]
+};
+(function addMerge5() {
+  for (const [path, items] of Object.entries(MERGE_QUESTIONS_5)) {
+    const keys = path.split('.'); keys.shift();
+    let node = DECKS;
+    for (let i = 0; i < keys.length - 1; i++) { if (!node[keys[i]] || typeof node[keys[i]] !== "object") node[keys[i]] = {}; node = node[keys[i]]; }
+    const last = keys[keys.length - 1];
+    if (!Array.isArray(node[last])) node[last] = [];
+    for (const q of items) if (!node[last].includes(q)) node[last].push(q);
   }
 })();
 
