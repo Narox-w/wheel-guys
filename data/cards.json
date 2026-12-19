@@ -65,7 +65,19 @@
   "Je n'ai jamais eu peur d'un chat.",
   "Je n'ai jamais fait une sieste de plus de deux heures un dimanche.",
   "Je n'ai jamais imité l'accent d'un acteur devant mes parents.",
-  "Je n'ai jamais perdu un pari."
+  "Je n'ai jamais perdu un pari.",
+  "Je n'ai jamais confondu deux personnes qui se ressemblent.",
+  "Je n'ai jamais dormi pendant un trajet en voiture plus de deux heures.",
+  "Je n'ai jamais mangé de la glace en hiver.",
+  "Je n'ai jamais retenu un numéro de téléphone de mémoire.",
+  "Je n'ai jamais oublié de sauvegarder un document important.",
+  "Je n'ai jamais gagné un concours de dessin.",
+  "Je n'ai jamais écrit un message à la mauvaise personne.",
+  "Je n'ai jamais fait un jogging sans musique.",
+  "Je n'ai jamais pris le même chemin deux jours de suite sans y penser.",
+  "Je n'ai jamais porté des chaussettes dépareillées en sortant.",
+  "Je n'ai jamais appris une langue étrangère en entier.",
+  "Je n'ai jamais raconté une blague qui a fait un flop total."
  ],
  "FAM.jamais.presentiel": [
   "Je n'ai jamais fait semblant d'aimer un cadeau.",
@@ -79,7 +91,19 @@
   "Je n'ai jamais eu peur d'un chat.",
   "Je n'ai jamais fait une sieste de plus de deux heures un dimanche.",
   "Je n'ai jamais imité l'accent d'un acteur devant mes parents.",
-  "Je n'ai jamais perdu un pari."
+  "Je n'ai jamais perdu un pari.",
+  "Je n'ai jamais confondu deux personnes qui se ressemblent.",
+  "Je n'ai jamais dormi pendant un trajet en voiture plus de deux heures.",
+  "Je n'ai jamais mangé de la glace en hiver.",
+  "Je n'ai jamais retenu un numéro de téléphone de mémoire.",
+  "Je n'ai jamais oublié de sauvegarder un document important.",
+  "Je n'ai jamais gagné un concours de dessin.",
+  "Je n'ai jamais écrit un message à la mauvaise personne.",
+  "Je n'ai jamais fait un jogging sans musique.",
+  "Je n'ai jamais pris le même chemin deux jours de suite sans y penser.",
+  "Je n'ai jamais porté des chaussettes dépareillées en sortant.",
+  "Je n'ai jamais appris une langue étrangère en entier.",
+  "Je n'ai jamais raconté une blague qui a fait un flop total."
  ],
  "FAM.ouinon.distance": [
   "Est-ce que tu as déjà dormi dans une tente ?",
@@ -93,7 +117,17 @@
   "Est-ce que tu aimes cuisiner pour les autres ?",
   "Est-ce que tu as déjà pleuré en regardant un match de sport ?",
   "Est-ce que tu as déjà oublié ton anniversaire ?",
-  "Est-ce que tu te réveilles avant ton réveil ?"
+  "Est-ce que tu te réveilles avant ton réveil ?",
+  "Est-ce que tu as déjà fait du vélo de nuit ?",
+  "Est-ce que tu as déjà mangé des sushis ?",
+  "Est-ce que tu sais jouer d'un instrument ?",
+  "Est-ce que tu as déjà goûté un fruit exotique que tu ne connaissais pas ?",
+  "Est-ce que tu as déjà dormi chez un ami plus de trois jours ?",
+  "Est-ce que tu préfères la montagne à la mer ?",
+  "Est-ce que tu as déjà été en retard à ton propre anniversaire ?",
+  "Est-ce que tu regardes les génériques de fin de film ?",
+  "Est-ce que tu as déjà pris un bain plutôt qu'une douche ce mois-ci ?",
+  "Est-ce que tu as déjà fait une fête surprise ?"
  ],
  "FAM.ouinon.presentiel": [
   "Est-ce que tu as déjà dormi dans une tente ?",
@@ -107,7 +141,17 @@
   "Est-ce que tu aimes cuisiner pour les autres ?",
   "Est-ce que tu as déjà pleuré en regardant un match de sport ?",
   "Est-ce que tu as déjà oublié ton anniversaire ?",
-  "Est-ce que tu te réveilles avant ton réveil ?"
+  "Est-ce que tu te réveilles avant ton réveil ?",
+  "Est-ce que tu as déjà fait du vélo de nuit ?",
+  "Est-ce que tu as déjà mangé des sushis ?",
+  "Est-ce que tu sais jouer d'un instrument ?",
+  "Est-ce que tu as déjà goûté un fruit exotique que tu ne connaissais pas ?",
+  "Est-ce que tu as déjà dormi chez un ami plus de trois jours ?",
+  "Est-ce que tu préfères la montagne à la mer ?",
+  "Est-ce que tu as déjà été en retard à ton propre anniversaire ?",
+  "Est-ce que tu regardes les génériques de fin de film ?",
+  "Est-ce que tu as déjà pris un bain plutôt qu'une douche ce mois-ci ?",
+  "Est-ce que tu as déjà fait une fête surprise ?"
  ],
  "FAM.susceptible": [
   "Qui pourrait oublier son propre mot de passe ?",
@@ -121,7 +165,19 @@
   "Qui pourrait connaître le plus de paroles de chansons par cœur ?",
   "Qui pourrait se faire piéger par une blague de poisson d'avril ?",
   "Qui pourrait improviser un discours de mariage sans préparation ?",
-  "Qui pourrait rater un bus alors qu'il est arrivé en avance ?"
+  "Qui pourrait rater un bus alors qu'il est arrivé en avance ?",
+  "Qui pourrait sortir de chez soi en pyjama sans s'en rendre compte ?",
+  "Qui pourrait réparer un objet cassé avec du scotch ?",
+  "Qui pourrait gagner une partie de devinettes sur les célébrités ?",
+  "Qui pourrait se souvenir de toutes les dates d'anniversaire du groupe ?",
+  "Qui pourrait faire un selfie parfait du premier coup ?",
+  "Qui pourrait tenir une conversation avec un enfant pendant une heure ?",
+  "Qui pourrait danser sur une table sans hésiter ?",
+  "Qui pourrait pleurer au moment du générique d'un film ?",
+  "Qui pourrait finir le plus de bonbons d'un paquet sans s'arrêter ?",
+  "Qui pourrait oublier où il a garé la voiture ?",
+  "Qui pourrait raconter une histoire drôle qui finit mal ?",
+  "Qui pourrait dire le plus de mots de moins de quatre lettres en une minute ?"
  ],
  "FAM.prefere": [
   "Tu préfères : des vacances à la montagne OU au bord de la mer ?",
@@ -135,7 +191,19 @@
   "Tu préfères : être le plus drôle OU le plus intelligent de la pièce ?",
   "Tu préfères : avoir une voix de robot OU un rire qu'on entend de loin ?",
   "Tu préfères : cuisiner pour vingt personnes OU ne plus jamais cuisiner ?",
-  "Tu préfères : une journée de pluie à la maison OU une journée de soleil dehors ?"
+  "Tu préfères : une journée de pluie à la maison OU une journée de soleil dehors ?",
+  "Tu préfères : être toujours à l'heure OU toujours drôle ?",
+  "Tu préfères : vivre dans une grande ville OU au milieu de la nature ?",
+  "Tu préfères : des pâtes OU du riz pour le reste de ta vie ?",
+  "Tu préfères : avoir un animal qui parle OU qui sait voler ?",
+  "Tu préfères : voyager dans le temps OU voir l'avenir de ta famille ?",
+  "Tu préfères : des soirées calmes OU des fêtes qui durent jusqu'au matin ?",
+  "Tu préfères : être le meilleur cuisinier OU le meilleur danseur du groupe ?",
+  "Tu préfères : un week-end sans téléphone OU une semaine sans réseaux sociaux ?",
+  "Tu préfères : des vacances au ski OU à la plage ?",
+  "Tu préfères : garder un secret de famille OU révéler un secret d'ami ?",
+  "Tu préfères : être connu pour ton humour OU pour ta gentillesse ?",
+  "Tu préfères : un film d'aventure OU un documentaire animalier ?"
  ],
  "FAM.chrono": [
   "Nomme un fruit qui commence par la lettre M.",
@@ -331,7 +399,13 @@
   "Montre la photo de nous que tu gardes sur ton téléphone.",
   "Fais une grimace pour me faire rire, cinq secondes.",
   "Montre ton endroit préféré de la maison.",
-  "Chante le refrain de notre chanson, face caméra."
+  "Chante le refrain de notre chanson, face caméra.",
+  "Montre-moi ton endroit préféré dans la ville, en le filmant.",
+  "Fais une chanson pour me dire bonne journée, face caméra.",
+  "Montre la dernière chose qui t'a fait rire aujourd'hui.",
+  "Dis-moi le plus beau compliment que tu aies reçu, en te filmant.",
+  "Fais un petit tour de la pièce en me montrant ce que tu aimes.",
+  "Lis un passage de ton livre préféré face caméra."
  ],
  "DECKS.deficam.couple.hot": [
   "Fais un clin d'œil à la caméra, puis dis-moi ce que tu penses de moi.",
@@ -427,7 +501,13 @@
   "Tiens la position de la planche pendant vingt secondes, en riant.",
   "Fais dix jumping jacks en comptant à voix haute.",
   "Fais le tour de la pièce en sautillant, les yeux fermés.",
-  "Fais une pompe pour chaque prénom de la pièce."
+  "Fais une pompe pour chaque prénom de la pièce.",
+  "Fais dix squats en chantant le refrain de ta chanson préférée.",
+  "Fais une position de chaise contre le mur pendant vingt secondes.",
+  "Fais cinq pompes en alternant les bras devant le groupe.",
+  "Fais un parcours de trois sauts sur place sans toucher le sol avec les talons.",
+  "Fais un tour de table en levant les genoux.",
+  "Tiens une planche pendant dix secondes en racontant ta journée."
  ],
  "DECKS.sport.distance.hot": [
   "Fais un défi de danse à deux pendant trente secondes.",
@@ -459,7 +539,13 @@
   "Tiens la position de la planche pendant vingt secondes, en riant.",
   "Fais dix jumping jacks en comptant à voix haute.",
   "Fais le tour de la pièce en sautillant, les yeux fermés.",
-  "Fais une pompe pour chaque prénom de la pièce."
+  "Fais une pompe pour chaque prénom de la pièce.",
+  "Fais dix squats en chantant le refrain de ta chanson préférée.",
+  "Fais une position de chaise contre le mur pendant vingt secondes.",
+  "Fais cinq pompes en alternant les bras devant le groupe.",
+  "Fais un parcours de trois sauts sur place sans toucher le sol avec les talons.",
+  "Fais un tour de table en levant les genoux.",
+  "Tiens une planche pendant dix secondes en racontant ta journée."
  ],
  "DECKS.sport.presentiel.hot": [
   "Fais un défi de danse à deux pendant trente secondes.",
@@ -484,5 +570,13 @@
   "Réalise un enchaînement de trois mouvements imposé par le groupe.",
   "Fais un tour de la pièce en marche arrière, avec un gage à la fin.",
   "Tiens la planche jusqu'à ce que quelqu'un rie."
+ ],
+ "DECKS.aov.distance.couple.soft.action": [
+  "Envoie-moi une photo de toi avec un sourire que tu n'as jamais montré.",
+  "Envoie-moi une image de l'endroit où tu voudrais qu'on dîne ensemble.",
+  "Fais un vocal de dix secondes où tu imites le bruit de la pluie qui tombe sur nous.",
+  "Envoie-moi une recette que tu aimerais qu'on prépare ensemble, avec le nom en majuscules.",
+  "Envoie-moi un selfie avec une grimace ridicule et explique-la.",
+  "Envoie-moi le titre d'une chanson qui te fait penser à moi, sans rien ajouter."
  ]
 }
