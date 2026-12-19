@@ -308,6 +308,9 @@ textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
 .theme-name{font-weight:800;margin:0 0 6px}
 .theme-chips{display:flex;flex-wrap:wrap;gap:6px}
 #themesBody .chip{min-height:44px}
+.code-row { display: flex; gap: 8px; margin: 6px 0 4px; }
+.code-row input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; }
+.hint { font-size: 0.9em; opacity: 0.85; margin: 4px 0 8px; }
 </style>
 </head>
 <body>
@@ -422,6 +425,10 @@ Camille</textarea>
       <label class="chk"><input type="checkbox" id="soundCheck"> Sons du jeu</label>
       <label class="chk"><input type="checkbox" id="vibeCheck"> Vibrations</label>
       <label class="chk"><input type="checkbox" id="contrastCheck"> Contraste renforcé</label>
+
+      <p class="section-label">Code</p>
+      <div class="code-row"><input id="unlockInput" type="text" autocomplete="off" autocapitalize="off" placeholder="Code" aria-label="Code"><button class="btn sec" id="unlockBtn">Valider</button></div>
+      <p class="hint" id="unlockMsg" aria-live="polite"></p>
 
       <p class="section-label">Cartes signalées</p>
       <button class="btn sec" id="exportReportsBtn">Copier les cartes signalées (<span id="reportCount">0</span>)</button>
@@ -3441,6 +3448,74 @@ function allowedPool(pool) {
 
 const NO_CARD = "Plus de carte avec les thèmes choisis. Retire un thème dans « Thèmes à éviter ».";
 
+/* Contenu débloqué par code : uniquement pour cette visite (rien n'est sauvegardé) */
+let extraUnlocked = false;
+const UNLOCK_CODE = "noha";
+const UNLOCK_COUPLE = [
+  "Quel petit détail chez moi te fait perdre tes moyens sans que je m'en rende compte ?",
+  "À quel moment précis tu t'es dit que tu voulais vraiment être avec moi ?",
+  "Quelle est la chose que tu n'oses jamais me demander, mais que tu adorerais qu'on fasse ?",
+  "Entre un regard qui dure trop longtemps et un message ultra direct, qu'est-ce qui te marque le plus ?",
+  "Quel souvenir avec moi te revient en tête quand tu es seul(e) ?",
+  "Si on devait passer 24h enfermés sans téléphone ni écran, qu'est-ce qui te ferait le plus peur ou envie ?",
+  "Quelle jalousie tu as déjà ressentie avec moi que tu as gardée pour toi ?",
+  "Quel geste du quotidien te semble plus intime qu'un baiser ?",
+  "Sur quoi tu me trouves le/la plus dangereux(se) pour ton self-control ?",
+  "Quelle promesse tu aimerais qu'on se fasse sans date limite ?"
+];
+const UNLOCK_BONUS = [
+  "Envoie le dernier emoji utilisé à la 3e personne de tes SMS, sans contexte.",
+  "Fais une déclaration d'amour ultra dramatique à l'objet le plus proche, pendant 30 secondes.",
+  "Laisse le groupe choisir ta photo de profil pendant 1 heure (ou jusqu'à la fin de la partie).",
+  "Parle uniquement en chuchotant jusqu'à ton prochain tour.",
+  "Mime ton film préféré sans aucun son ; si personne ne trouve en 45 secondes, tu bois ou tu pioches.",
+  "Raconte ta pire honte comme si c'était le pitch d'un film d'action.",
+  "Échange de place avec la personne à ta droite et garde sa posture pendant 2 tours.",
+  "Fais un compliment sincère mais très précis à chaque joueur, en moins de 10 secondes chacun.",
+  "Note la tenue de tout le monde sur 10, avec des critères absurdes.",
+  "Envoie un vocal de 5 secondes en mode commentateur sportif sur ce qui se passe dans la pièce."
+];
+const UNLOCK_EXTRA = {
+  verite: [
+    "Quel est le mensonge le plus inutile que tu aies raconté cette semaine ?",
+    "Qui dans ce groupe survivrait le moins longtemps à une coupure Wi-Fi de 48h ?"
+  ],
+  action: [
+    "Fais croire au groupe que tu viens de recevoir une notif lunaire, sans montrer l'écran.",
+    "Fais deviner une musique uniquement en tapant son rythme sur la table."
+  ],
+  jamais: [
+    "Je n'ai jamais envoyé un message au mauvais destinataire.",
+    "Je n'ai jamais fait semblant de comprendre une blague ou une référence.",
+    "Je n'ai jamais passé plus de 20 minutes d'affilée sur le profil de quelqu'un.",
+    "Je n'ai jamais quitté une soirée plus tôt en inventant une excuse."
+  ],
+  ouinon: [
+    "Accepterais-tu de supprimer tes réseaux pendant 1 mois contre 500 € ?",
+    "As-tu déjà jugé quelqu'un uniquement sur sa playlist ?",
+    "Es-tu capable de garder un secret du groupe jusqu'à l'année prochaine ?"
+  ]
+};
+function unlockedExtras(kind) {
+  if (!extraUnlocked) return [];
+  const g = state.game;
+  if (g === "aov") {
+    if (kind === "verite") return (state.version === "couple" ? UNLOCK_COUPLE : []).concat(UNLOCK_EXTRA.verite);
+    if (kind === "action") return UNLOCK_EXTRA.action;
+    return [];
+  }
+  if (g === "jamais") return UNLOCK_EXTRA.jamais;
+  if (g === "ouinon") return UNLOCK_EXTRA.ouinon;
+  if (g === "deficam") return UNLOCK_BONUS;
+  return [];
+}
+$("unlockBtn").onclick = () => {
+  const v = ($("unlockInput").value || "").trim().toLowerCase();
+  if (v === UNLOCK_CODE) { extraUnlocked = true; $("unlockMsg").textContent = "Contenu débloqué pour cette visite. Il disparaîtra quand tu quitteras la page."; }
+  else { extraUnlocked = false; $("unlockMsg").textContent = "Code incorrect."; }
+  $("unlockInput").value = "";
+};
+
 function drawCard(kind) {
   lastCustom = false;
   const sig = [...blockedThemes()].sort().join(",");
@@ -3448,7 +3523,7 @@ function drawCard(kind) {
     const cp = allowedPool(state.custom);
     if (cp.length) { lastCustom = true; return pickUnique(cp, `custom|${sig}`); }
   }
-  const full = getPool(kind);
+  const full = getPool(kind).concat(unlockedExtras(kind));
   const ok = allowedPool(full);
   if (ok.length) return pickUnique(ok, `${state.game}|${state.setting}|${state.version}|${state.level}|${kind}|${sig}`);
   // Quiz : ses questions ont toujours une réponse, on ne bloque pas le jeu
