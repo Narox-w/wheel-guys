@@ -2162,6 +2162,15 @@ $("confirmExtreme").onclick = () => { selectLevel("extreme"); $("extremeModal").
 $("cancelExtreme").onclick = () => $("extremeModal").classList.add("hidden");
 
 // Jeu
+const LVL_ORDER = ["soft", "hot", "hard", "extreme"];
+function levelPool(ver, lvl, kind, min) {
+  const out = [];
+  for (let j = LVL_ORDER.indexOf(lvl); j >= 0 && out.length < min; j--) {
+    const arr = ver[LVL_ORDER[j]] && ver[LVL_ORDER[j]][kind];
+    if (Array.isArray(arr)) arr.forEach(x => { if (!out.includes(x)) out.push(x); });
+  }
+  return out;
+}
 function getPool(kind) {
   const g = state.game;
   const s = state.setting === "presentiel" ? "presentiel" : "distance";
@@ -2174,6 +2183,9 @@ function getPool(kind) {
     const loc = DECKS.aov[s];
     const ver = loc[state.version] || loc.couple;
     const lv = ver[lvl] || ver.soft;
+    // Si le niveau a trop peu de cartes pour ce type, on complète avec les niveaux plus doux (sans doublons)
+    const merged = levelPool(ver, lvl, kind, 12);
+    if (merged.length) return merged;
     const pool = lv[kind] || lv.verite;
     return pool && pool.length ? pool : ver.soft[kind];
   }
