@@ -529,9 +529,12 @@ Camille</textarea>
       <p class="foot-note hidden" id="ovNotice"></p>
       <ul class="ol-list" id="ovPlayers"></ul>
     </div>
+    <div class="card hidden" id="ovUc"></div>
     <div class="card hidden" id="ovPromptCard">
       <div class="prompt-meta" id="ovMeta"></div>
       <div class="prompt-text" id="ovPrompt"></div>
+      <div id="ovChoices" class="hidden" style="display:flex;flex-direction:column;gap:8px"></div>
+      <p id="ovChoiceRes" class="foot-note hidden"></p>
       <div class="ol-actions hidden" id="ovActions">
         <button class="cta-pink" id="ovDone">Fait</button>
         <button class="btn sec" id="ovPass">Passer</button>
@@ -1688,7 +1691,7 @@ const UC_PAIRS = [
   ["Foot","Basket"],["Tennis","Boxe"],["Ligue des champions","Coupe du monde"],["Ballon","Filet"],["Arbitre","Coach"],
   ["Stade","Vestiaire"],["Développé couché","Pompes"],["Squats","Fentes"],["Gainage","Abdos"],["Haltères","Barre"],
   ["Tapis de course","Vélo"],["Cardio","Muscu"],["Protéine","Créatine"],["Match","Tournoi"],["But","Penalty"],
-  ["Frites","Potatoes"],["Nuggets","Tenders"],["Croissant","Pain au chocolat"],["Crêpe","Gaufre"],["Coca","Ice Tea"],
+  ["Frites","Pommes de terre"],["Nuggets","Aiguillettes de poulet"],["Croissant","Pain au chocolat"],["Crêpe","Gaufre"],["Coca","Thé glacé"],
   ["Eau plate","Eau gazeuse"],["Pâtes","Riz"],["Omelette","Œufs au plat"],["Thon","Saumon"],["Poulet","Bœuf"],
   ["Glace","Sorbet"],["Bonbon","Chocolat"],["Chips","Pop-corn"],["Sauce algérienne","Sauce barbecue"],["Livraison","À emporter"],
   ["iPhone","Android"],["GTA","FIFA"],["Fortnite","Call of Duty"],["Minecraft","Roblox"],["Discord","Twitch"],
@@ -1739,8 +1742,10 @@ function ucStart() {
   const pair = UC_PAIRS[idx].slice().sort(() => Math.random() - 0.5);
   players.forEach(p => { p.word = p.role === "civil" ? pair[0] : p.role === "undercover" ? pair[1] : ""; });
   uc = { civilWord: pair[0], hasWhite, recorded: false, intruders: count, players, round: 1, phase: "reveal", idx: 0, shown: false, used: [...used, idx], starter: 0, pending: null, lastOut: null, outcome: null, sub: 0 };
+  if (OL.code && OL.host) { uc.phase = "describe"; uc.starter = Math.floor(Math.random() * players.length); }
   ucShow(true);
   ucRender();
+  if (OL.code && OL.host) ucOnlineSetup();
 }
 
 function ucTargetIntruders(n) {
@@ -1794,7 +1799,7 @@ function ucRender() {
       <p class="label">Tour ${uc.round}</p>
       <p class="foot-note">${uc.sub === 0 ? "Description 1 sur 2" : "Description 2 sur 2"}</p>
       <p class="uc-big">Chacun dit une chose sur son mot, à voix haute.</p>
-      <p class="foot-note">Ne dis pas le mot. Sois clair, mais pas trop précis.</p>
+      <p class="foot-note">Ne dis pas le mot. Sois clair, mais pas trop précis.</p>${ownWordLine()}
       <ol class="uc-list">${order.map((p, i) => `<li>${i === 0 ? "Commence : " : ""}${escHtml(p.name)}</li>`).join("")}</ol>
       <button class="cta-pink" data-act="vote">${uc.sub === 0 ? "Deuxième description" : "Passer au vote"}</button>
     </div>`;
@@ -1803,7 +1808,8 @@ function ucRender() {
       <p class="label">Vote</p>
       <p class="uc-big">Qui est l'intrus ?</p>
       <p class="foot-note">Le groupe décide. Touche le nom de la personne à éliminer.</p>
-      <div class="uc-vote">${ucAlive().map(p => `<button class="btn sec" data-act="pick" data-i="${uc.players.indexOf(p)}">${escHtml(p.name)}</button>`).join("")}</div>
+      ${ownWordLine()}
+      <div class="uc-vote">${ucAlive().map(p => `<button class="btn sec" data-act="pick" data-i="${uc.players.indexOf(p)}">${escHtml(p.name)}${OL.code && OL.host ? " (" + Object.values((((OL.lastRoom || {}).uc || {}).votes) || {}).filter(x => x === p.name).length + ")" : ""}</button>`).join("")}</div>
     </div>`;
   } else if (uc.phase === "confirm") {
     const p = uc.players[uc.pending];
@@ -1854,7 +1860,7 @@ $("ucBody").onclick = e => {
     uc.shown = false; uc.idx++;
     if (uc.idx >= uc.players.length) { uc.phase = "describe"; uc.starter = Math.floor(Math.random() * ucAlive().length); }
   }
-  if (a === "vote") { if (uc.sub === 0) uc.sub = 1; else { uc.sub = 0; uc.phase = "vote"; } }
+  if (a === "vote") { if (uc.sub === 0) uc.sub = 1; else { uc.sub = 0; uc.phase = "vote"; if (OL.code && OL.host) ucVotesReset(); } }
   if (a === "pick") { uc.pending = +b.dataset.i; uc.phase = "confirm"; }
   if (a === "cancel") uc.phase = "vote";
   if (a === "confirm") {
@@ -3176,6 +3182,20 @@ async function olTick() {
 /* Vue de l'hôte : liste des joueurs du salon, qui alimente le formulaire de partie */
 function olHostRoom(room) {
   olNotice("");
+  OL.lastRoom = room;
+  if (uc && OL.host) {
+    if (uc.phase === "vote") {
+      const k = JSON.stringify((room.uc && room.uc.votes) || {});
+      if (k !== OL.lastVotesKey) { OL.lastVotesKey = k; ucRender(); }
+    }
+    const g = room.uc && room.uc.guess;
+    if (uc.phase === "guess" && g && g.n !== OL.lastGuessN) {
+      OL.lastGuessN = g.n;
+      const inp = $("ucGuess");
+      const btn = document.querySelector('#ucBody [data-act="guess"]');
+      if (inp && btn) { inp.value = g.text || ""; btn.click(); }
+    }
+  }
   $("onlineBanner").classList.remove("hidden");
   const players = Object.values(room.players || {}).map(p => String(p.name));
   $("olBannerCode").textContent = OL.code;
@@ -3188,7 +3208,11 @@ function olHostRoom(room) {
     OL.lastActN = act.n;
     const card = $("promptCard");
     const open = card && !card.classList.contains("hidden");
-    if (OL.locked && open && act.by === state.currentPlayer) {
+    if (act.t === "choice") {
+      const box = $("quizChoices");
+      const b = box && !box.classList.contains("hidden") ? box.querySelectorAll("button")[act.i] : null;
+      if (b && !b.disabled && act.by === state.currentPlayer) b.click();
+    } else if (OL.locked && open && act.by === state.currentPlayer) {
       const btn = act.t === "done" ? $("doneBtn") : $("passBtn");
       if (btn && !btn.disabled) btn.click();
     }
@@ -3208,6 +3232,9 @@ function olJoinerRoom(room) {
   const v = room.view || {};
   const players = Object.values(room.players || {}).map(p => String(p.name));
   const live = room.phase === "play";
+  const ucOn = live && v.screen === "uc" && !!v.uc;
+  $("ovUc").classList.toggle("hidden", !ucOn);
+  if (ucOn) ucJoinerRender(room, v); else OL.ucKey = "";
   $("ovCode").textContent = OL.code;
   $("ovWho").textContent = `Toi : ${OL.name}`;
 
@@ -3215,7 +3242,7 @@ function olJoinerRoom(room) {
   let lines = players;
   if (live) {
     if (v.screen === "end") stateTxt = "Partie terminée.";
-    else if (v.screen === "uc") stateTxt = "Le mode Undercover se joue sur l'écran de l'hôte.";
+    else if (v.screen === "uc") stateTxt = "Undercover en cours : suis les consignes sur ton écran.";
     else if (v.screen === "play") stateTxt = [v.turn, v.status].filter(Boolean).join(" · ");
     else stateTxt = "L'hôte prépare la partie.";
     if (Array.isArray(v.players) && v.players.length) lines = v.players;
@@ -3232,13 +3259,33 @@ function olJoinerRoom(room) {
   });
 
   const showPrompt = live && v.screen === "play" && !!v.prompt;
+  const choicesOn = showPrompt && !!v.active && v.active === OL.name && Array.isArray(v.choices) && v.choices.length > 0;
+  $("ovChoices").classList.toggle("hidden", !choicesOn);
+  $("ovChoiceRes").classList.toggle("hidden", !(showPrompt && v.quizRes));
+  $("ovChoiceRes").textContent = showPrompt ? (v.quizRes || "") : "";
+  if (choicesOn) {
+    const ck = `${v.turn}|${v.prompt}|${v.choices.join("|")}`;
+    if (ck !== OL.choicesKey) {
+      OL.choicesKey = ck;
+      const box = $("ovChoices");
+      box.textContent = "";
+      v.choices.forEach((t, i) => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.style.textAlign = "left";
+        btn.textContent = t;
+        btn.onclick = () => olChoose(i, ck);
+        box.appendChild(btn);
+      });
+    }
+  }
   $("ovPromptCard").classList.toggle("hidden", !showPrompt);
   if (showPrompt) { $("ovMeta").textContent = v.meta || ""; $("ovPrompt").textContent = v.prompt; }
 
   const mine = live && !!v.active && v.active === OL.name;
   $("ovMine").classList.toggle("hidden", !mine);
   const actKey = `${v.turn}|${v.prompt}`;
-  const canAct = showPrompt && mine;
+  const canAct = showPrompt && mine && !choicesOn;
   $("ovActions").classList.toggle("hidden", !canAct);
   if (canAct) {
     OL.curActKey = actKey;
@@ -3252,6 +3299,119 @@ function olJoinerRoom(room) {
       OL.turnKey = key;
       try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (_) {}
     }
+  }
+}
+
+/* ===== Undercover en ligne : chacun reçoit son mot sur son téléphone ===== */
+function ucPublic() {
+  const al = ucAlive();
+  return {
+    phase: uc.phase, round: uc.round, sub: uc.sub,
+    order: uc.phase === "describe" ? al.map((_, i) => al[(uc.starter + i) % al.length].name) : [],
+    alive: al.map(p => p.name),
+    lastOut: uc.lastOut ? { name: uc.lastOut.name, role: uc.lastOut.role } : null,
+    pending: uc.phase === "confirm" && uc.players[uc.pending] ? uc.players[uc.pending].name : "",
+    outcome: uc.outcome || "",
+    guessed: !!uc.guessed,
+    players: uc.phase === "end" ? uc.players.map(p => ({ name: p.name, role: p.role, word: p.word || "" })) : []
+  };
+}
+function ownWordLine() {
+  if (!(OL.code && OL.host && uc)) return "";
+  const me = uc.players.find(p => p.name === OL.name);
+  if (!me) return "";
+  return `<p class="foot-note">Ton mot : <strong>${me.role === "white" ? "Pas de mot" : escHtml(me.word)}</strong></p>`;
+}
+function ucVotesReset() { if (OL.code) fbReq(`rooms/${OL.code}/uc/votes`, "PUT", {}).catch(() => {}); }
+async function ucOnlineSetup() {
+  if (!(OL.code && OL.host && uc)) return;
+  try {
+    const room = await fbReq(`rooms/${OL.code}`);
+    const pids = {};
+    Object.entries((room && room.players) || {}).forEach(([pid, p]) => { pids[String(p.name)] = pid; });
+    const secret = {};
+    uc.players.forEach(p => { const pid = pids[p.name]; if (pid) secret[pid] = { word: p.role === "white" ? "" : p.word, role: p.role }; });
+    await fbReq(`rooms/${OL.code}/uc`, "PUT", { secret, votes: {}, guess: null, gen: Date.now() });
+    await fbReq(`rooms/${OL.code}/phase`, "PUT", "play");
+    OL.locked = true;
+  } catch (_) {
+    olNotice("Envoi des mots impossible. Vérifie la connexion, puis relance la manche.");
+  }
+}
+function ucJoinerRender(room, v) {
+  const box = $("ovUc");
+  const u = v.uc || {};
+  const uData = room.uc || {};
+  const mine = (uData.secret && uData.secret[OL.pid]) || null;
+  const votes = uData.votes || {};
+  const myVote = votes[OL.pid] || "";
+  const guessSent = !!(uData.guess && uData.guess.pid === OL.pid);
+  const key = JSON.stringify([u, mine, myVote, guessSent]);
+  if (key === OL.ucKey) return;
+  OL.ucKey = key;
+  const roleTxt = r => r === "undercover" ? "intrus" : r === "white" ? "Mr. White" : "civil";
+  const amLast = !!(u.lastOut && u.lastOut.name === OL.name);
+  let html = "";
+  if (!mine) {
+    html = `<div class="card uc-card"><p class="label">Undercover</p><p class="uc-big">Tu ne joues pas cette manche.</p><p class="foot-note">Tu seras dans la prochaine.</p></div>`;
+  } else if (u.phase === "end") {
+    const win = u.outcome === "civil" ? "Les civils gagnent !" : u.outcome === "white" ? (u.guessed ? "Mr. White a trouvé le mot !" : "Mr. White gagne !") : "L'intrus gagne !";
+    html = `<div class="card uc-card"><p class="label">Fin de partie</p><p class="uc-big">${escHtml(win)}</p><ul class="uc-list">${(u.players || []).map(p => `<li>${escHtml(p.name)} : ${roleTxt(p.role)} <span style="color:#9aa3b2">(${escHtml(p.word || "pas de mot")})</span></li>`).join("")}</ul></div>`;
+  } else {
+    const wordBlock = mine.role === "white"
+      ? `<p class="uc-big">Tu es Mr. White</p><p class="foot-note">Tu n'as pas de mot. Écoute les autres et invente une description crédible.</p>`
+      : `<p class="label">Ton mot secret</p><div class="uc-word">${escHtml(mine.word)}</div><p class="foot-note">Ne le dis à personne.</p>`;
+    let body = "";
+    if (u.phase === "describe") {
+      body = `<p class="label">Tour ${u.round} · description ${u.sub === 0 ? "1" : "2"} sur 2</p><p class="foot-note">Dites chacun une chose sur votre mot, à voix haute. Ordre :</p><ol class="uc-list">${(u.order || []).map((n, i) => `<li>${i === 0 ? "Commence : " : ""}${escHtml(n)}</li>`).join("")}</ol><p class="foot-note">L'hôte passe ensuite au vote.</p>`;
+    } else if (u.phase === "vote") {
+      const amAlive = (u.alive || []).includes(OL.name);
+      body = `<p class="label">Vote</p><p class="uc-big">Qui est l'intrus ?</p>` + (amAlive
+        ? `<div class="uc-vote">${(u.alive || []).map(n => `<button class="btn ${n === myVote ? "" : "sec"}" data-vote="${escHtml(n)}">${escHtml(n)}</button>`).join("")}</div>` + (myVote ? `<p class="foot-note">Ton vote : ${escHtml(myVote)}</p>` : `<p class="foot-note">Touche le nom de la personne à éliminer.</p>`)
+        : `<p class="foot-note">Tu es éliminé, tu ne votes plus.</p>`);
+    } else if (u.phase === "confirm") {
+      body = `<p class="uc-big">${escHtml(u.pending || "…")} va être éliminé…</p>`;
+    } else if (u.phase === "result") {
+      const l = u.lastOut || {};
+      body = `<p class="label">Éliminé</p><p class="uc-big">${escHtml(l.name || "")} ${l.role === "undercover" ? "était l'intrus" : l.role === "white" ? "était Mr. White" : "était civil"}.</p><p class="foot-note">L'hôte lance la suite.</p>`;
+    } else if (u.phase === "guess") {
+      body = amLast && u.lastOut.role === "white"
+        ? (guessSent
+          ? `<p class="foot-note">Ta réponse est envoyée.</p>`
+          : `<p class="uc-big">Tu es éliminé, mais tu peux encore gagner.</p><p class="foot-note">Devine le mot des civils.</p><input type="text" id="ovGuess" aria-label="Le mot des civils" placeholder="Le mot des civils" autocomplete="off"><button class="cta-pink" id="ovGuessBtn">Valider mon mot</button>`)
+        : `<p class="uc-big">Mr. White tente de deviner le mot des civils…</p>`;
+    }
+    html = `<div class="card uc-card">${wordBlock}${body}</div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("[data-vote]").forEach(b => { b.onclick = () => ucJoinerVote(b.dataset.vote); });
+  const gb = $("ovGuessBtn");
+  if (gb) gb.onclick = () => ucJoinerGuess((($("ovGuess") || {}).value || "").trim());
+}
+async function ucJoinerVote(name) {
+  if (!OL.code || OL.host) return;
+  OL.ucKey = "";
+  try { await fbReq(`rooms/${OL.code}/uc/votes/${OL.pid}`, "PUT", name); }
+  catch (_) { olNotice("Vote non envoyé, réessaie."); }
+}
+async function ucJoinerGuess(text) {
+  if (!OL.code || OL.host) return;
+  OL.ucKey = "";
+  try { await fbReq(`rooms/${OL.code}/uc/guess`, "PUT", { pid: OL.pid, text, n: Date.now() }); }
+  catch (_) { olNotice("Envoi impossible, réessaie."); }
+}
+
+/* Joueur : réponse à une proposition du quiz */
+async function olChoose(i, key) {
+  if (!OL.code || OL.host || OL.actedKey === key) return;
+  OL.actedKey = key;
+  document.querySelectorAll("#ovChoices button").forEach(b => { b.disabled = true; });
+  try {
+    await fbReq(`rooms/${OL.code}/action`, "PUT", { t: "choice", i, by: OL.name, n: Date.now() + Math.random() });
+  } catch (_) {
+    OL.actedKey = "";
+    document.querySelectorAll("#ovChoices button").forEach(b => { b.disabled = false; });
+    olNotice("Envoi impossible, réessaie.");
   }
 }
 
@@ -3285,7 +3445,10 @@ function olSnapshot() {
     meta: promptOn ? $("promptMeta").textContent : "",
     prompt: promptOn ? $("promptText").textContent : "",
     players: live ? state.players.map(p => `${p} · ${totalPoints(p)}`) : [],
-    active: screen === "play" && state.currentPlayer ? String(state.currentPlayer) : ""
+    active: screen === "play" && state.currentPlayer ? String(state.currentPlayer) : "",
+    uc: screen === "uc" && uc ? ucPublic() : null,
+    choices: screen === "play" && !$("quizChoices").classList.contains("hidden") ? [...$("quizChoices").querySelectorAll("button")].map(b => b.textContent) : [],
+    quizRes: screen === "play" && !$("quizResult").classList.contains("hidden") ? $("quizResult").textContent : ""
   };
 }
 
