@@ -1930,6 +1930,13 @@ $("rerollBtn").onclick = () => {
 function syncTiles() {
   const n = getPlayersFromInput().length;
   const isPres = state.setting === "presentiel";
+  // « En couple » se joue à deux : à 3 ou 4, on bascule sur « Potes / Soirée » au lieu d'afficher un écran vide.
+  let switched = false;
+  if (state.version === "couple" && n >= 2 && n !== 2) {
+    state.version = "amis";
+    switched = true;
+    document.querySelectorAll("#versionOpts .amb-chip").forEach(x => x.classList.toggle("on", x.dataset.val === "amis"));
+  }
   const masked = [];
   document.querySelectorAll(".game-tile").forEach(t => {
     const g = t.dataset.game;
@@ -1945,7 +1952,7 @@ function syncTiles() {
   shown.forEach((t, i) => { t.style.gridColumn = (shown.length % 2 === 1 && i === shown.length - 1) ? "span 2" : ""; });
   const hint = $("tileHint");
   if (n < 2) hint.textContent = "Ajoute au moins 2 joueurs pour voir les jeux.";
-  else if (state.version === "couple" && n !== 2) hint.textContent = "Le mode « En couple » se joue à deux. À 3 ou 4, choisis « Potes / Soirée » ou « Famille ».";
+  else if (switched) hint.textContent = "Le mode « En couple » se joue à deux : on est passé sur « Potes / Soirée ». Tu peux changer dans le choix du mode.";
   else if (masked.length) hint.textContent = `Avec ${n} joueurs, certains jeux sont masqués : ${masked.join(", ")}.`;
   else hint.textContent = "";
 }
@@ -2052,7 +2059,7 @@ let state = {
   teams: null,
   setting: "distance",
   game: "aov",
-  version: "couple",
+  version: "amis",
   level: "soft",
   players: [],
   custom: [],
