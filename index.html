@@ -823,6 +823,11 @@ Camille</textarea>
       <button class="amb-chip" data-val="famille">Famille</button>
     </div>
 
+    <div id="ucFocusBox" class="hidden">
+      <p class="section-label" style="margin-bottom:8px">Thème des mots</p>
+      <div class="theme-chips" id="ucFocusChips"></div>
+      <p class="foot-note">Choisis un ou plusieurs thèmes. Sans choix, tous les thèmes sont mélangés.</p>
+    </div>
     <div id="levelBlock">
       <p class="section-label" style="margin-bottom:8px">Intensité</p>
       <div class="level-cards" id="levelCards">
@@ -1743,50 +1748,54 @@ const MERGE_QUESTIONS_3 = {
 
 
 /* ===== Undercover ===== */
-const UC_PAIRS = [
-  ["café","thé"],["plage","piscine"],["chat","chien"],["pizza","tacos"],["lune","soleil"],
-  ["train","métro"],["avion","hélicoptère"],["pain","brioche"],["montagne","colline"],["cinéma","théâtre"],
-  ["vélo","trottinette"],["roi","reine"],["bière","cidre"],["crêpe","galette"],["ski","snowboard"],
-  ["hiver","automne"],["été","printemps"],["dauphin","requin"],["pirate","corsaire"],["piano","clavier"],
-  ["guitare","basse"],["football","rugby"],["tennis","badminton"],["lion","tigre"],["loup","renard"],
-  ["abeille","guêpe"],["château","palais"],["bibliothèque","librairie"],["musée","galerie"],["forêt","jungle"],
-  ["désert","steppe"],["lac","étang"],["rivière","fleuve"],["glace","sorbet"],["chocolat","caramel"],
-  ["fromage","beurre"],["sushi","maki"],["burger","hot-dog"],["confiture","miel"],["salade","soupe"],
-  ["chapeau","casquette"],["lunettes","monocle"],["robe","jupe"],["chaussette","chaussure"],["douche","bain"],
-  ["matelas","coussin"],["cuisine","salon"],["école","université"],["médecin","infirmier"],["pompier","policier"],
-  ["boulanger","pâtissier"],["clé","serrure"],["stylo","crayon"],["livre","magazine"],["téléphone","tablette"],
-  ["ordinateur","console"],["bus","tramway"],["moto","scooter"],["voiture","camion"],["bateau","sous-marin"],
-  ["fusée","satellite"],["tempête","orage"],["neige","grêle"],["bonbon","chewing-gum"],["mariage","anniversaire"],
-  ["vacances","week-end"],["fête","concert"],["journal","podcast"],["vampire","fantôme"],["magicien","illusionniste"],
-  ["Shrek","Kung Fu Panda"],["Toy Story","Monstres & Cie"],["Fast & Furious","Mission Impossible"],["Star Wars","Jurassic Park"],["Stranger Things","Mercredi"],
-  ["Peaky Blinders","La Casa de Papel"],["Squid Game","Alice in Borderland"],["One Piece","Naruto"],["Dragon Ball","Demon Slayer"],["Le Roi Lion","Aladdin"],
-  ["Matrix","Inception"],["Joker","Deadpool"],["Breaking Bad","Game of Thrones"],["Scary Movie","American Pie"],["Ratatouille","Cars"],
-  ["Gims","Dadju"],["Niska","SDM"],["Booba","Rohff"],["Nekfeu","Vald"],["Laylow","Freeze Corleone"],
-  ["Billie Eilish","Ariana Grande"],["Drake","Travis Scott"],["The Weeknd","Post Malone"],["Rihanna","Beyoncé"],["Daft Punk","David Guetta"],
-  ["Drill","Afrobeat"],["Reggaeton","R&B"],["Micro","Casque"],["Beat","Refrain"],["Spotify","SoundCloud"],
-  ["Foot","Basket"],["Tennis","Boxe"],["Ligue des champions","Coupe du monde"],["Ballon","Filet"],["Arbitre","Coach"],
-  ["Stade","Vestiaire"],["Développé couché","Pompes"],["Squats","Fentes"],["Gainage","Abdos"],["Haltères","Barre"],
-  ["Tapis de course","Vélo"],["Cardio","Muscu"],["Protéine","Créatine"],["Match","Tournoi"],["But","Penalty"],
-  ["Frites","Pommes de terre"],["Nuggets","Aiguillettes de poulet"],["Croissant","Pain au chocolat"],["Crêpe","Gaufre"],["Coca","Thé glacé"],
-  ["Eau plate","Eau gazeuse"],["Pâtes","Riz"],["Omelette","Œufs au plat"],["Thon","Saumon"],["Poulet","Bœuf"],
-  ["Glace","Sorbet"],["Bonbon","Chocolat"],["Chips","Pop-corn"],["Sauce algérienne","Sauce barbecue"],["Livraison","À emporter"],
-  ["iPhone","Android"],["GTA","FIFA"],["Fortnite","Call of Duty"],["Minecraft","Roblox"],["Discord","Twitch"],
-  ["Clavier","Souris"],["Écran","TV"],["Chargeur","Batterie externe"],["Mot de passe","Empreinte"],["Like","Commentaire"],
-  ["Abonné","Follower"],["Brouillon","Favoris"],["Capture d'écran","Enregistrement d'écran"],["Mode avion","Ne pas déranger"],["Bug","Lag"],
-  ["Métro","RER"],["Gare","Aéroport"],["Valise","Sac à dos"],["Hôtel","Airbnb"],["Passeport","Carte d'identité"],
-  ["Cours","Examen"],["Stage","Alternance"],["CV","Entretien"],["Réveil","Alarme"],["Douche","Bain"],
-  ["Parfum","Déodorant"],["Hoodie","Survêtement"],["Baskets","Mocassins"],["Lunettes","Casquette"],["Clés","Portefeuille"],
-  ["Fou rire","Sourire en coin"],["Coup de cœur","Coup de foudre"],["Flemme","Fatigue"],["Stress","Pression"],["Gage","Défi"],
-  ["Joker","Passe"],["Or","Argent"],
-  ["pizza","burger"], ["train","bus"], ["guitare","violon"], ["été","hiver"], ["netflix","youtube"],
-  ["tacos","kebab"], ["montagne","volcan"], ["métro","tramway"], ["iphone","samsung"], ["hoodie","pull"],
-  ["couscous","tajine"], ["rêve","cauchemar"], ["série","film"], ["discord","teamspeak"], ["pluie","brouillard"],
-  ["carte bancaire","liquide"], ["action ou vérité","je n'ai jamais"], ["crush","ex"], ["mcdo","kfc"], ["rendez-vous","dîner"],
-  ["tiktok","reels"], ["console","pc"],
-];
+const UC_PAIRS = [["café", "thé"], ["plage", "piscine"], ["chat", "chien"], ["pizza", "tacos"], ["lune", "soleil"], ["train", "métro"], ["avion", "hélicoptère"], ["pain", "brioche"], ["montagne", "colline"], ["cinéma", "théâtre"], ["vélo", "trottinette"], ["roi", "reine"], ["bière", "cidre"], ["crêpe", "galette"], ["ski", "snowboard"], ["hiver", "automne"], ["été", "printemps"], ["dauphin", "requin"], ["pirate", "corsaire"], ["piano", "clavier"], ["guitare", "basse"], ["football", "rugby"], ["tennis", "badminton"], ["lion", "tigre"], ["loup", "renard"], ["abeille", "guêpe"], ["château", "palais"], ["bibliothèque", "librairie"], ["musée", "galerie"], ["forêt", "jungle"], ["désert", "steppe"], ["lac", "étang"], ["rivière", "fleuve"], ["glace", "sorbet"], ["chocolat", "caramel"], ["fromage", "beurre"], ["sushi", "maki"], ["burger", "hot-dog"], ["confiture", "miel"], ["salade", "soupe"], ["chapeau", "casquette"], ["lunettes", "monocle"], ["robe", "jupe"], ["chaussette", "chaussure"], ["douche", "bain"], ["matelas", "coussin"], ["cuisine", "salon"], ["école", "université"], ["médecin", "infirmier"], ["pompier", "policier"], ["boulanger", "pâtissier"], ["clé", "serrure"], ["stylo", "crayon"], ["livre", "magazine"], ["téléphone", "tablette"], ["ordinateur", "console"], ["bus", "tramway"], ["moto", "scooter"], ["voiture", "camion"], ["bateau", "sous-marin"], ["fusée", "satellite"], ["tempête", "orage"], ["neige", "grêle"], ["bonbon", "chewing-gum"], ["mariage", "anniversaire"], ["vacances", "week-end"], ["fête", "concert"], ["journal", "podcast"], ["vampire", "fantôme"], ["magicien", "illusionniste"], ["Shrek", "Kung Fu Panda"], ["Toy Story", "Monstres & Cie"], ["Fast & Furious", "Mission Impossible"], ["Star Wars", "Jurassic Park"], ["Stranger Things", "Mercredi"], ["Peaky Blinders", "La Casa de Papel"], ["Squid Game", "Alice in Borderland"], ["One Piece", "Naruto"], ["Dragon Ball", "Demon Slayer"], ["Le Roi Lion", "Aladdin"], ["Matrix", "Inception"], ["Joker", "Deadpool"], ["Breaking Bad", "Game of Thrones"], ["Scary Movie", "American Pie"], ["Ratatouille", "Cars"], ["Gims", "Dadju"], ["Niska", "SDM"], ["Booba", "Rohff"], ["Nekfeu", "Vald"], ["Laylow", "Freeze Corleone"], ["Billie Eilish", "Ariana Grande"], ["Drake", "Travis Scott"], ["The Weeknd", "Post Malone"], ["Rihanna", "Beyoncé"], ["Daft Punk", "David Guetta"], ["Drill", "Afrobeat"], ["Reggaeton", "R&B"], ["Micro", "Casque"], ["Beat", "Refrain"], ["Spotify", "SoundCloud"], ["Foot", "Basket"], ["Tennis", "Boxe"], ["Ligue des champions", "Coupe du monde"], ["Ballon", "Filet"], ["Arbitre", "Coach"], ["Stade", "Vestiaire"], ["Développé couché", "Pompes"], ["Squats", "Fentes"], ["Gainage", "Abdos"], ["Haltères", "Barre"], ["Tapis de course", "Vélo"], ["Cardio", "Muscu"], ["Protéine", "Créatine"], ["Match", "Tournoi"], ["But", "Penalty"], ["Frites", "Pommes de terre"], ["Nuggets", "Aiguillettes de poulet"], ["Croissant", "Pain au chocolat"], ["Crêpe", "Gaufre"], ["Coca", "Thé glacé"], ["Eau plate", "Eau gazeuse"], ["Pâtes", "Riz"], ["Omelette", "Œufs au plat"], ["Thon", "Saumon"], ["Poulet", "Bœuf"], ["Glace", "Sorbet"], ["Bonbon", "Chocolat"], ["Chips", "Pop-corn"], ["Sauce algérienne", "Sauce barbecue"], ["Livraison", "À emporter"], ["iPhone", "Android"], ["GTA", "FIFA"], ["Fortnite", "Call of Duty"], ["Minecraft", "Roblox"], ["Discord", "Twitch"], ["Clavier", "Souris"], ["Écran", "TV"], ["Chargeur", "Batterie externe"], ["Mot de passe", "Empreinte"], ["Like", "Commentaire"], ["Abonné", "Follower"], ["Brouillon", "Favoris"], ["Capture d'écran", "Enregistrement d'écran"], ["Mode avion", "Ne pas déranger"], ["Bug", "Lag"], ["Métro", "RER"], ["Gare", "Aéroport"], ["Valise", "Sac à dos"], ["Hôtel", "Airbnb"], ["Passeport", "Carte d'identité"], ["Cours", "Examen"], ["Stage", "Alternance"], ["CV", "Entretien"], ["Réveil", "Alarme"], ["Douche", "Bain"], ["Parfum", "Déodorant"], ["Hoodie", "Survêtement"], ["Baskets", "Mocassins"], ["Lunettes", "Casquette"], ["Clés", "Portefeuille"], ["Fou rire", "Sourire en coin"], ["Coup de cœur", "Coup de foudre"], ["Flemme", "Fatigue"], ["Stress", "Pression"], ["Gage", "Défi"], ["Joker", "Passe"], ["Or", "Argent"], ["pizza", "burger"], ["train", "bus"], ["guitare", "violon"], ["été", "hiver"], ["netflix", "youtube"], ["tacos", "kebab"], ["montagne", "volcan"], ["métro", "tramway"], ["iphone", "samsung"], ["hoodie", "pull"], ["couscous", "tajine"], ["rêve", "cauchemar"], ["série", "film"], ["discord", "teamspeak"], ["pluie", "brouillard"], ["carte bancaire", "liquide"], ["action ou vérité", "je n'ai jamais"], ["crush", "ex"], ["mcdo", "kfc"], ["rendez-vous", "dîner"], ["tiktok", "reels"], ["console", "pc"], ["Big Mac", "Whopper"], ["Kebab", "Wrap"], ["Milkshake", "Frappé"], ["Rondelles d'oignon", "Nuggets"], ["Ketchup", "Mayonnaise"], ["Cheeseburger", "Double burger"], ["Menu enfant", "Menu adulte"], ["Donuts", "Cookies"], ["Pizza 4 fromages", "Pizza royale"], ["Panini", "Sandwich"], ["Ailes de poulet", "Croquettes de poulet"], ["Frites maison", "Frites au four"], ["Tiramisu", "Mousse au chocolat"], ["Crème brûlée", "Crème caramel"], ["Tarte aux pommes", "Tarte au citron"], ["Macaron", "Éclair"], ["Profiteroles", "Fondant au chocolat"], ["Paris-Brest", "Saint-Honoré"], ["Mojito", "Caïpirinha"], ["Smoothie", "Jus d'orange"], ["Chocolat chaud", "Café au lait"], ["Limonade", "Orangina"], ["Thé vert", "Thé noir"], ["Sirop", "Grenadine"], ["Lait d'amande", "Lait de coco"], ["Jus de pomme", "Kombucha"], ["Ratatouille", "Bouillabaisse"], ["Raclette", "Fondue"], ["Blanquette", "Pot-au-feu"], ["Paella", "Risotto"], ["Curry", "Pad thaï"], ["Lasagnes", "Gratin"], ["Quiche", "Tarte salée"], ["Hachis parmentier", "Gratin dauphinois"]];
+const UC_TAGS = ["nourriture:boisson", "voyage", "nature", "nourriture:fastfood", "nature", "voyage", "voyage", "nourriture:dessert", "nature", "culture", "voyage", "quotidien", "nourriture:boisson", "nourriture:dessert", "sport", "nature", "nature", "nature", "quotidien", "culture", "culture", "sport", "sport", "nature", "nature", "nature", "voyage", "culture", "culture", "nature", "nature", "nature", "nature", "nourriture:dessert", "nourriture:dessert", "nourriture:cuisine", "nourriture:cuisine", "nourriture:fastfood", "nourriture:dessert", "nourriture:cuisine", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "culture", "tech", "tech", "voyage", "voyage", "voyage", "voyage", "voyage", "nature", "nature", "nourriture:dessert", "fetes", "voyage", "fetes", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "culture", "tech", "culture", "tech", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "sport", "nourriture:fastfood", "nourriture:fastfood", "nourriture:dessert", "nourriture:dessert", "nourriture:boisson", "nourriture:boisson", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:dessert", "nourriture:dessert", "nourriture:fastfood", "nourriture:fastfood", "nourriture:fastfood", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "tech", "voyage", "voyage", "voyage", "voyage", "voyage", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "quotidien", "nourriture:fastfood", "voyage", "culture", "nature", "tech", "nourriture:fastfood", "nature", "voyage", "tech", "quotidien", "nourriture:cuisine", "quotidien", "culture", "tech", "nature", "quotidien", "quotidien", "quotidien", "nourriture:fastfood", "fetes", "tech", "tech", "nourriture:fastfood", "nourriture:fastfood", "nourriture:boisson", "nourriture:fastfood", "nourriture:fastfood", "nourriture:fastfood", "nourriture:fastfood", "nourriture:dessert", "nourriture:fastfood", "nourriture:fastfood", "nourriture:fastfood", "nourriture:fastfood", "nourriture:dessert", "nourriture:dessert", "nourriture:dessert", "nourriture:dessert", "nourriture:dessert", "nourriture:dessert", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:boisson", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine", "nourriture:cuisine"];
 let uc = null;
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ucAlive = () => uc.players.filter(p => p.alive !== false);
+
+/* Thèmes des mots Undercover : chaque joueur peut choisir les thèmes à jouer (vide = tous) */
+const UC_FOCUS = [
+  { id: "quotidien", label: "Quotidien" },
+  { id: "nourriture", label: "Nourriture (tout)" },
+  { id: "fastfood", label: "↳ Fast-food" },
+  { id: "dessert", label: "↳ Desserts" },
+  { id: "boisson", label: "↳ Boissons" },
+  { id: "cuisine", label: "↳ Cuisine" },
+  { id: "sport", label: "Sport" },
+  { id: "culture", label: "Films, séries, musique" },
+  { id: "voyage", label: "Voyage" },
+  { id: "nature", label: "Nature et animaux" },
+  { id: "tech", label: "Tech et jeux" },
+  { id: "fetes", label: "Fêtes" }
+];
+function ucFocusOk(i) {
+  const f = prefs.ucFocus || [];
+  if (!f.length) return true;
+  const [cat, sub] = UC_TAGS[i].split(":");
+  return f.includes(cat) || (!!sub && f.includes(sub));
+}
+function renderUcFocus() {
+  const box = $("ucFocusChips");
+  box.textContent = "";
+  const cur = prefs.ucFocus || [];
+  const mk = (id, label, on, onClick) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (on ? " on" : "");
+    b.textContent = label;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.onclick = onClick;
+    box.appendChild(b);
+  };
+  mk("__all", "Tous les thèmes", cur.length === 0, () => { prefs.ucFocus = []; savePrefs(); renderUcFocus(); });
+  UC_FOCUS.forEach(f => mk(f.id, f.label, cur.includes(f.id), () => {
+    const set = new Set(prefs.ucFocus || []);
+    if (set.has(f.id)) set.delete(f.id); else set.add(f.id);
+    prefs.ucFocus = [...set];
+    savePrefs(); renderUcFocus();
+  }));
+}
 
 function ucShow(on) {
   $("undercover").classList.toggle("hidden", !on);
@@ -1812,9 +1821,10 @@ function ucStart() {
   const players = shuffled.map((name, i) => ({ name, role: i < count ? "undercover" : (hasWhite && i === count ? "white" : "civil"), alive: true }));
   players.sort(() => Math.random() - 0.5);
   const used = uc && uc.used ? uc.used : [];
-  let idx;
-  do { idx = Math.floor(Math.random() * UC_PAIRS.length); }
-  while (used.includes(idx) && used.length < UC_PAIRS.length);
+  const all = UC_PAIRS.map((_, i) => i).filter(ucFocusOk);
+  const fresh = all.filter(i => !used.includes(i));
+  const cand = fresh.length ? fresh : (all.length ? all : UC_PAIRS.map((_, i) => i));
+  const idx = cand[Math.floor(Math.random() * cand.length)];
   const pair = UC_PAIRS[idx].slice().sort(() => Math.random() - 0.5);
   players.forEach(p => { p.word = p.role === "civil" ? pair[0] : p.role === "undercover" ? pair[1] : ""; });
   uc = { civilWord: pair[0], hasWhite, recorded: false, intruders: count, players, round: 1, phase: "reveal", idx: 0, shown: false, used: [...used, idx], starter: 0, pending: null, lastOut: null, outcome: null, sub: 0 };
@@ -2238,6 +2248,8 @@ function syncModeScreen() {
   $("levelBlock").classList.toggle("hidden", isFamily || isQuizz || uc);
   $("versionOpts").classList.toggle("hidden", uc);
   $("versionOpts").previousElementSibling.classList.toggle("hidden", uc);
+  $("ucFocusBox").classList.toggle("hidden", !uc);
+  if (uc) renderUcFocus();
 }
 
 document.querySelectorAll("#versionOpts .amb-chip").forEach(b => {
