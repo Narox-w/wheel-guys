@@ -388,6 +388,20 @@ button, .btn, .chip, .cta-pink { min-height: 44px; }
   .game-tile .tile-icon { width: 58px; height: 58px; }
   .game-tile .tile-icon svg { width: 36px; height: 36px; }
 }
+/* Fin de partie Undercover */
+.uc-end .uc-words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.uc-word-tile { padding: 12px; border-radius: 14px; border: 2px solid; background: rgba(255,255,255,0.04); text-align: center; min-width: 0; }
+.uc-word-tile.civ { border-color: #3ddc84; }
+.uc-word-tile.imp { border-color: #ff4d6d; }
+.uc-word-tile strong { display: block; font-size: 1.15rem; margin-top: 4px; word-break: break-word; }
+.uc-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ff4d6d; color: #fff; font-weight: 700; font-size: 0.85rem; }
+.uc-imp-banner { padding: 12px; border-radius: 14px; background: #ff4d6d; color: #fff; text-align: center; margin-bottom: 12px; }
+.uc-imp-banner .label { display: block; color: #fff; opacity: 0.9; }
+.uc-board { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.92rem; }
+.uc-board th, .uc-board td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+.uc-board th { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa3b2; }
+.uc-board .num { text-align: center; }
+.uc-tag { display: inline-block; min-width: 30px; font-size: 0.75rem; color: #9aa3b2; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1827,7 +1841,7 @@ function ucStart() {
   const idx = cand[Math.floor(Math.random() * cand.length)];
   const pair = UC_PAIRS[idx].slice().sort(() => Math.random() - 0.5);
   players.forEach(p => { p.word = p.role === "civil" ? pair[0] : p.role === "undercover" ? pair[1] : ""; });
-  uc = { civilWord: pair[0], hasWhite, recorded: false, intruders: count, players, round: 1, phase: "reveal", idx: 0, shown: false, used: [...used, idx], starter: 0, pending: null, lastOut: null, outcome: null, sub: 0 };
+  uc = { civilWord: pair[0], intruderWord: pair[1], log: [], hasWhite, recorded: false, intruders: count, players, round: 1, phase: "reveal", idx: 0, shown: false, used: [...used, idx], starter: 0, pending: null, lastOut: null, outcome: null, sub: 0 };
   if (OL.code && OL.host) { uc.phase = "describe"; uc.starter = Math.floor(Math.random() * players.length); }
   ucShow(true);
   ucRender();
@@ -1925,14 +1939,8 @@ function ucRender() {
       <button class="btn sec" data-act="skipguess">Passer</button>
     </div>`;
   } else if (uc.phase === "end") {
-    const winnerTxt = uc.outcome === "civil" ? "Les civils gagnent !" : uc.outcome === "white" ? (uc.guessed ? "Mr. White a trouvé le mot !" : "Mr. White gagne !") : "L'intrus gagne !";
-    html = `<div class="card uc-card">
-      <p class="label">Fin de partie</p>
-      <p class="uc-big">${winnerTxt}</p>
-      <ul class="uc-list">${uc.players.map(p => `<li>${escHtml(p.name)} : ${p.role === "undercover" ? "intrus" : p.role === "white" ? "Mr. White" : "civil"} <span style="color:#9aa3b2;font-weight:500">(${escHtml(p.word || "pas de mot")})</span></li>`).join("")}</ul>
-      <button class="cta-pink" data-act="again">Nouvelle manche</button>
-      <button class="btn sec" data-act="menu">Retour aux jeux</button>
-    </div>`;
+    html = ucEndHtml({ outcome: uc.outcome, civilWord: uc.civilWord, intruderWord: uc.intruderWord, players: uc.players, log: uc.log },
+      `<button class="cta-pink" data-act="again">Nouvelle manche</button><button class="btn sec" data-act="menu">Retour aux jeux</button>`);
   }
   box.innerHTML = html;
 }
@@ -1953,6 +1961,7 @@ $("ucBody").onclick = e => {
     sfx("out");
     const p = uc.players[uc.pending];
     p.alive = false; uc.lastOut = p;
+    uc.log = uc.log || []; uc.log.push({ r: uc.round, name: p.name, role: p.role });
     if (p.role === "white") { uc.phase = "guess"; }
     else { uc.outcome = ucCheckEnd(); uc.phase = "result"; }
   }
@@ -2840,10 +2849,40 @@ function openBoard() {
     : `<p class="foot-note">Pas encore de partie enregistrée.</p>`;
   $("boardModal").classList.remove("hidden");
 }
+function boardTotals() {
+  let hist = [];
+  try { hist = JSON.parse(localStorage.getItem("wg_board") || "[]"); } catch (_) {}
+  const t = {};
+  hist.forEach(g => (g.rows || []).forEach(r => {
+    const x = t[r.n] || (t[r.n] = { n: r.n, pts: 0, civ: 0, imp: 0, wins: 0, games: 0 });
+    x.games++; if (r.win) x.wins++; x.pts += r.pts || 0; x.civ += r.civ || 0; x.imp += r.imp || 0;
+  }));
+  return Object.values(t).sort((a, b) => b.pts - a.pts || b.wins - a.wins);
+}
+function ucEndHtml(d, actions) {
+  const outTxt = d.outcome === "civil" ? "civils" : d.outcome === "white" ? "Mr. White" : "imposteurs";
+  const intr = (d.players || []).filter(p => p.role === "undercover").map(p => p.name);
+  const board = boardTotals();
+  const rows = board.map((x, i) => `<tr><td>${i + 1}. ${escHtml(x.n)}</td><td class="num">${x.pts}</td><td class="num">${x.civ}</td><td class="num">${x.imp}</td></tr>`).join("");
+  const hist = (d.log || []).map(e => `<li><span class="uc-tag">M${e.r}</span> ${escHtml(e.name)} était ${e.role === "undercover" ? "imposteur" : e.role === "white" ? "Mr. White" : "civil"}</li>`).join("");
+  return `<div class="card uc-card uc-end">
+    <p class="uc-big">🏆 Partie terminée !</p>
+    <p class="foot-note">Dernière manche : victoire des <span class="uc-pill">${outTxt}</span></p>
+    <div class="uc-words">
+      <div class="uc-word-tile civ"><span class="label">Mot civil</span><strong>${escHtml(d.civilWord || "")}</strong></div>
+      <div class="uc-word-tile imp"><span class="label">Mot imposteur</span><strong>${escHtml(d.intruderWord || "")}</strong></div>
+    </div>
+    <div class="uc-imp-banner"><span class="label">Imposteur${intr.length > 1 ? "s" : ""}</span><strong>${escHtml(intr.join(", ") || "—")}</strong></div>
+    ${board.length ? `<p class="label">Classement général</p><table class="uc-board"><thead><tr><th>Joueur</th><th class="num">Score</th><th class="num">Civils</th><th class="num">Imposteurs</th></tr></thead><tbody>${rows}</tbody></table>` : ""}
+    ${hist ? `<p class="label">Historique des manches</p><ul class="uc-list">${hist}</ul>` : ""}
+    ${actions}
+  </div>`;
+}
+
 function recordUcBoard() {
   if (uc.recorded) return; uc.recorded = true;
   const win = p => (uc.outcome === "civil" && p.role === "civil") || (uc.outcome === "undercover" && p.role === "undercover") || (uc.outcome === "white" && p.role === "white");
-  recordBoard(uc.players.map(p => ({ n: p.name, pts: win(p) ? 1 : 0, win: win(p) })));
+  recordBoard(uc.players.map(p => ({ n: p.name, pts: win(p) ? 1 : 0, win: win(p), civ: win(p) && p.role === "civil" ? 1 : 0, imp: win(p) && p.role === "undercover" ? 1 : 0 })));
 }
 
 /* Soirées type : choisissent les jeux affichés */
@@ -3401,7 +3440,10 @@ function ucPublic() {
     pending: uc.phase === "confirm" && uc.players[uc.pending] ? uc.players[uc.pending].name : "",
     outcome: uc.outcome || "",
     guessed: !!uc.guessed,
-    players: uc.phase === "end" ? uc.players.map(p => ({ name: p.name, role: p.role, word: p.word || "" })) : []
+    players: uc.phase === "end" ? uc.players.map(p => ({ name: p.name, role: p.role, word: p.word || "" })) : [],
+    civilWord: uc.phase === "end" ? uc.civilWord : "",
+    intruderWord: uc.phase === "end" ? uc.intruderWord : "",
+    log: uc.phase === "end" ? (uc.log || []) : []
   };
 }
 function ownWordLine() {
@@ -3444,7 +3486,7 @@ function ucJoinerRender(room, v) {
     html = `<div class="card uc-card"><p class="label">Undercover</p><p class="uc-big">Tu ne joues pas cette manche.</p><p class="foot-note">Tu seras dans la prochaine.</p></div>`;
   } else if (u.phase === "end") {
     const win = u.outcome === "civil" ? "Les civils gagnent !" : u.outcome === "white" ? (u.guessed ? "Mr. White a trouvé le mot !" : "Mr. White gagne !") : "L'intrus gagne !";
-    html = `<div class="card uc-card"><p class="label">Fin de partie</p><p class="uc-big">${escHtml(win)}</p><ul class="uc-list">${(u.players || []).map(p => `<li>${escHtml(p.name)} : ${roleTxt(p.role)} <span style="color:#9aa3b2">(${escHtml(p.word || "pas de mot")})</span></li>`).join("")}</ul></div>`;
+    html = ucEndHtml({ outcome: u.outcome, civilWord: u.civilWord, intruderWord: u.intruderWord, players: u.players, log: u.log }, "");
   } else {
     const wordBlock = mine.role === "white"
       ? `<p class="uc-big">Tu es Mr. White</p><p class="foot-note">Tu n'as pas de mot. Écoute les autres et invente une description crédible.</p>`
