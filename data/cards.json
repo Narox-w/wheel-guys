@@ -272,7 +272,17 @@
   "Nomme un jeu de société pour toute la famille.",
   "Donne le nom d'un fruit qui se mange l'hiver.",
   "Dis le nom d'un animal de compagnie.",
-  "Nomme une chanson que tout le monde connaît."
+  "Nomme une chanson que tout le monde connaît.",
+  "Nomme trois fruits qui poussent dans le jardin de la famille.",
+  "Cite trois plats qu'on mange souvent au dîner.",
+  "Dis trois choses qu'on fait ensemble le dimanche.",
+  "Cite trois jeux de société qu'on a à la maison.",
+  "Dis trois prénoms de cousins ou d'oncles.",
+  "Nomme trois films qu'on peut revoir sans se lasser.",
+  "Cite trois endroits où on est partis en vacances.",
+  "Dis trois choses à ne pas oublier avant de partir.",
+  "Nomme trois chansons qu'on chante ensemble.",
+  "Cite trois choses qu'on fait pour souhaiter bon anniversaire."
  ],
  "FAM.deficam.distance": [
   "Montre la chose la plus ancienne de ton sac.",
@@ -288,7 +298,13 @@
   "Fais une imitation de ton parent préféré, en 10 secondes.",
   "Montre le jouet de ton enfance que tu gardes encore.",
   "Lis un message d'un membre de ta famille à voix haute, face caméra.",
-  "Montre ton endroit préféré pour te reposer à la maison."
+  "Montre ton endroit préféré pour te reposer à la maison.",
+  "Montre le plus vieux objet de ta pièce et raconte son histoire.",
+  "Montre ton plat préféré du frigo, et dis pourquoi tu l'adores.",
+  "Montre le dernier cadeau que tu as reçu et dis qui te l'a offert.",
+  "Montre ta plus belle plante, ou ta plus moche, et défends-la.",
+  "Montre la photo de famille que tu préfères sur ton téléphone.",
+  "Montre la chaussure que tu portes le plus souvent et explique pourquoi."
  ],
  "DECKS.jamais.couple.hot": [
   "Je n'ai jamais rêvé de toi pendant une journée de travail.",
@@ -298,7 +314,13 @@
   "Je n'ai jamais dit « je t'aime » en premier.",
   "Je n'ai jamais été jaloux(se) d'un de tes amis.",
   "Je n'ai jamais pensé à toi pendant un examen.",
-  "Je n'ai jamais attendu un message de toi toute la journée sans le dire."
+  "Je n'ai jamais attendu un message de toi toute la journée sans le dire.",
+  "Je n'ai jamais pensé à toi pendant une réunion importante.",
+  "Je n'ai jamais eu envie de t'embrasser en plein repas de famille.",
+  "Je n'ai jamais fait exprès de te chercher des yeux dans une foule.",
+  "Je n'ai jamais rougi en lisant un de tes messages.",
+  "Je n'ai jamais trouvé ton rire agaçant, même quand j'aurais voulu.",
+  "Je n'ai jamais imaginé une soirée parfaite sans toi."
  ],
  "DECKS.jamais.couple.hard": [
   "Je n'ai jamais avoué à quelqu'un que je repense souvent à notre premier baiser.",
@@ -306,7 +328,13 @@
   "Je n'ai jamais changé de plan juste pour te voir cinq minutes.",
   "Je n'ai jamais gardé un message de toi pour le relire le soir.",
   "Je n'ai jamais voulu un câlin autant que ces trois derniers jours.",
-  "Je n'ai jamais dit à quelqu'un que notre histoire était mon secret préféré."
+  "Je n'ai jamais dit à quelqu'un que notre histoire était mon secret préféré.",
+  "Je n'ai jamais pleuré en repensant à une dispute qu'on a réglée ensemble.",
+  "Je n'ai jamais osé te dire que tes petites habitudes me touchent beaucoup.",
+  "Je n'ai jamais eu peur de te perdre, même une seconde.",
+  "Je n'ai jamais caché à quelqu'un qu'il comptait plus que tout.",
+  "Je n'ai jamais regretté de t'avoir dit oui.",
+  "Je n'ai jamais imaginé qu'on puisse rire autant ensemble."
  ],
  "DECKS.jamais.couple.extreme": [
   "Je n'ai jamais imaginé notre vie dans dix ans sans pouvoir m'arrêter de sourire.",
@@ -314,7 +342,13 @@
   "Je n'ai jamais dit à quelqu'un que j'étais prêt(e) à tout pour toi.",
   "Je n'ai jamais écrit une lettre que je n'ai pas envoyée, par peur de ta réponse.",
   "Je n'ai jamais changé de vie pour quelqu'un, sauf pour toi.",
-  "Je n'ai jamais eu aussi peur de te perdre que la dernière fois."
+  "Je n'ai jamais eu aussi peur de te perdre que la dernière fois.",
+  "Je n'ai jamais cru qu'une personne puisse me connaître aussi bien que toi.",
+  "Je n'ai jamais voulu autant rester à deux qu'en ce moment.",
+  "Je n'ai jamais avoué que je fais des plans pour nous deux dans mes rêves.",
+  "Je n'ai jamais été aussi fier de toi que cette semaine.",
+  "Je n'ai jamais eu aussi peur de tout gâcher avec quelqu'un qui compte.",
+  "Je n'ai jamais voulu autant te dire quelque chose sans trouver les mots."
  ],
  "DECKS.ouinon.couple.hot": [
   "Est-ce que tu me trouves irrésistible quand je cuisine ?",
@@ -324,7 +358,13 @@
   "Est-ce que tu m'as déjà trouvé charmant(e) sans que je le sache ?",
   "Est-ce que tu me fais des compliments en secret ?",
   "Est-ce que tu as déjà imaginé notre premier voyage à deux ?",
-  "Est-ce que tu aimes quand je te taquine ?"
+  "Est-ce que tu aimes quand je te taquine ?",
+  "Est-ce que tu me fais rire même quand je suis de mauvaise humeur ?",
+  "Est-ce que tu as déjà été jaloux(se) d'un de mes amis ?",
+  "Est-ce que tu aimerais qu'on parte en voyage demain ?",
+  "Est-ce que tu gardes une petite chose qui te rappelle notre première sortie ?",
+  "Est-ce que tu as déjà rêvé de moi ?",
+  "Est-ce que tu te sens plus proche de moi depuis un moment ?"
  ],
  "DECKS.ouinon.couple.hard": [
   "Est-ce que tu as déjà retenu ton souffle en étant près de moi ?",
@@ -334,7 +374,13 @@
   "Est-ce que tu me laisserais choisir la prochaine étape sans rien demander ?",
   "Est-ce que tu as déjà eu envie de m'embrasser au milieu d'une conversation ?",
   "Est-ce que tu me suivrais dans une aventure improvisée ce soir ?",
-  "Est-ce que tu me fais confiance à 100 % ?"
+  "Est-ce que tu me fais confiance à 100 % ?",
+  "Est-ce que tu me dis toujours la vérité, même quand elle fait mal ?",
+  "Est-ce que tu as déjà pensé à nous deux dans cinq ans ?",
+  "Est-ce que tu te sens en sécurité avec moi ?",
+  "Est-ce que tu as déjà regretté un mot dur envers moi ?",
+  "Est-ce que tu veux qu'on se dise ce qu'on pense à voix haute, ce soir ?",
+  "Est-ce que tu recommencerais tout depuis le début avec moi ?"
  ],
  "DECKS.ouinon.couple.extreme": [
   "Est-ce que tu accepterais un défi qui te fait peur, avec moi ?",
@@ -344,7 +390,13 @@
   "Est-ce que tu es prêt(e) à aller au bout d'une confession ce soir ?",
   "Est-ce que tu me laisserais te lancer un défi sans savoir lequel ?",
   "Est-ce que tu as déjà eu envie de tout plaquer pour moi ?",
-  "Est-ce que tu me dirais « je t'aime » avant de dormir, sans hésiter ?"
+  "Est-ce que tu me dirais « je t'aime » avant de dormir, sans hésiter ?",
+  "Est-ce que tu me fais confiance pour te dire ce que je ressens vraiment ?",
+  "Est-ce que tu as déjà eu peur de me décevoir ?",
+  "Est-ce que tu me laisserais décider du prochain voyage ?",
+  "Est-ce que tu aurais envie de t'engager encore plus avec moi ?",
+  "Est-ce que tu as déjà imaginé notre premier anniversaire ensemble ?",
+  "Est-ce que tu es prêt(e) à écrire notre histoire avec moi ?"
  ],
  "DECKS.susceptible.couple.hot": [
   "Qui pourrait me faire rire même en pleine dispute ?",
@@ -354,7 +406,13 @@
   "Qui pourrait être le plus romantique dans un film ?",
   "Qui pourrait dire « tu me manques » en premier ?",
   "Qui pourrait faire un compliment qui fait rougir l'autre ?",
-  "Qui pourrait être le plus séduit(e) par l'autre à une soirée ?"
+  "Qui pourrait être le plus séduit(e) par l'autre à une soirée ?",
+  "Qui pourrait oublier un anniversaire important sans s'en rendre compte ?",
+  "Qui pourrait me surprendre avec un petit cadeau sans raison ?",
+  "Qui pourrait mettre la musique et lancer une danse dans la cuisine ?",
+  "Qui pourrait dire « je t'aime » en premier pendant un film ?",
+  "Qui pourrait manger la dernière bouchée sans demander ?",
+  "Qui pourrait gagner une partie de cartes de mauvaise foi ?"
  ],
  "DECKS.susceptible.couple.hard": [
   "Qui pourrait avoir le plus de mal à se taire quand l'autre fait une bêtise ?",
@@ -364,7 +422,13 @@
   "Qui pourrait se faire le plus taquiner par l'autre ?",
   "Qui pourrait écrire la déclaration la plus longue ?",
   "Qui pourrait organiser un plan surprise de dernière minute ?",
-  "Qui pourrait être le plus jaloux(se) à une soirée ?"
+  "Qui pourrait être le plus jaloux(se) à une soirée ?",
+  "Qui pourrait avoir du mal à s'excuser le premier après une dispute ?",
+  "Qui pourrait écrire une lettre d'amour sans que l'autre le sache ?",
+  "Qui pourrait pleurer en premier devant un film triste ?",
+  "Qui pourrait faire la première démarche pour réparer un malentendu ?",
+  "Qui pourrait penser à l'autre en premier quand une bonne nouvelle arrive ?",
+  "Qui pourrait proposer un petit week-end surprise sans prévenir ?"
  ],
  "DECKS.susceptible.couple.extreme": [
   "Qui pourrait avouer la vérité la plus gênante sur soi-même ?",
@@ -374,7 +438,13 @@
   "Qui pourrait faire pleurer l'autre avec un mot doux ?",
   "Qui pourrait tenir le plus longtemps sans rien dire pendant une dispute ?",
   "Qui pourrait rendre la soirée la plus électrique ?",
-  "Qui pourrait être le plus audacieux(se) dans une confession ?"
+  "Qui pourrait être le plus audacieux(se) dans une confession ?",
+  "Qui pourrait dire « tu me manques » en pleine journée ?",
+  "Qui pourrait tenir le plus longtemps sans dire ce qu'il pense ?",
+  "Qui pourrait se sentir le plus vulnérable en premier ?",
+  "Qui pourrait proposer un projet fou pour nous deux ?",
+  "Qui pourrait avouer une peur qu'il n'a jamais dite à personne ?",
+  "Qui pourrait être le plus jaloux sans le montrer ?"
  ],
  "DECKS.prefere.couple.soft": [
   "Tu préfères : une balade main dans la main OU un restaurant en tête à tête ?",
@@ -396,7 +466,13 @@
   "Tu préfères : une tenue qui te met en valeur OU une tenue qui me surprend ?",
   "Tu préfères : un rendez-vous improvisé OU un rendez-vous très préparé ?",
   "Tu préfères : être séduit(e) lentement OU être surpris(e) tout de suite ?",
-  "Tu préfères : un défi amoureux OU un jeu de devinettes sur nous ?"
+  "Tu préfères : un défi amoureux OU un jeu de devinettes sur nous ?",
+  "Tu préfères : un petit-déjeuner au lit OU une grasse matinée à deux ?",
+  "Tu préfères : un message surprise pendant la journée OU un câlin en rentrant ?",
+  "Tu préfères : danser chez nous OU sortir dans un bar ?",
+  "Tu préfères : des vacances improvisées OU un week-end planifié au détail près ?",
+  "Tu préfères : une soirée film OU une soirée restaurant ?",
+  "Tu préfères : un compliment en public OU une attention en privé ?"
  ],
  "DECKS.prefere.couple.hard": [
   "Tu préfères : que je décide pour toi ce soir OU que tu décides pour nous deux ?",
@@ -406,7 +482,13 @@
   "Tu préfères : me faire rougir OU me faire rire ?",
   "Tu préfères : une conversation de deux heures OU un silence qui dit tout ?",
   "Tu préfères : être taquiné(e) toute la soirée OU être ignoré(e) pour mieux revenir ?",
-  "Tu préfères : une promesse OU une surprise ?"
+  "Tu préfères : une promesse OU une surprise ?",
+  "Tu préfères : parler de nos peurs OU de nos rêves ce soir ?",
+  "Tu préfères : être toujours d'accord OU être toujours honnête avec moi ?",
+  "Tu préfères : garder un souvenir parfait OU vivre une nouvelle aventure avec moi ?",
+  "Tu préfères : être compris(e) tout de suite OU qu'on prenne le temps de se découvrir ?",
+  "Tu préfères : que je te surprenne OU que tu prépares la surprise ?",
+  "Tu préfères : un week-end sans téléphone OU un week-end où on se raconte tout ?"
  ],
  "DECKS.prefere.couple.extreme": [
   "Tu préfères : tout avouer ce soir OU garder un secret encore un an ?",
@@ -418,7 +500,13 @@
   "Tu préfères : partir à l'aventure demain OU rester à la maison à me regarder ?",
   "Tu préfères : la confession la plus folle OU le silence le plus long ?",
   "Tu préfères : prendre un risque avec moi OU rester en sécurité ?",
-  "Tu préfères : un « je t'aime » crié OU un « je t'aime » murmuré ?"
+  "Tu préfères : un « je t'aime » crié OU un « je t'aime » murmuré ?",
+  "Tu préfères : savoir tout ce que je pense OU garder un peu de mystère ?",
+  "Tu préfères : vieillir ensemble à la campagne OU en ville ?",
+  "Tu préfères : te dire chaque jour un petit mot doux OU un grand mot doux par semaine ?",
+  "Tu préfères : partir un an à l'étranger ensemble OU rester une année de plus dans notre quotidien ?",
+  "Tu préfères : que je te présente à ma famille demain OU dans trois mois ?",
+  "Tu préfères : tout dire tout de suite OU laisser le temps faire son travail ?"
  ],
  "DECKS.chrono.couple.soft": [
   "Nomme trois choses qui te rendent heureux(se) à deux.",
@@ -440,7 +528,13 @@
   "Dis un geste de ma part qui te fait sourire tout de suite.",
   "Dis un moment de notre histoire que tu rejoues souvent.",
   "Dis l'endroit où tu voudrais que je t'embrasse en premier (joue, main ou front).",
-  "Dis une chanson qui te donne envie de danser avec moi."
+  "Dis une chanson qui te donne envie de danser avec moi.",
+  "Dis trois choses que tu aimes chez moi en moins de dix secondes.",
+  "Dis le moment de la semaine où tu as pensé à moi le plus fort.",
+  "Dis un prénom que tu aimerais donner à notre futur animal.",
+  "Dis une chose que tu fais toujours pour me faire sourire.",
+  "Dis un endroit où tu rêves qu'on aille ensemble.",
+  "Dis le petit détail de notre rencontre dont tu te souviens le mieux."
  ],
  "DECKS.chrono.couple.hard": [
   "Dis une chose que tu ne peux pas t'empêcher de remarquer chez moi.",
@@ -448,7 +542,13 @@
   "Dis un petit secret sur toi que je ne connais pas.",
   "Dis un geste que tu voudrais que je fasse sans rien dire.",
   "Nomme la phrase qui te ferait rougir si je la disais.",
-  "Dis un lieu où tu me laisserais te surprendre."
+  "Dis un lieu où tu me laisserais te surprendre.",
+  "Dis trois mots qui décrivent notre couple en moins de dix secondes.",
+  "Dis une habitude de moi que tu trouves adorable.",
+  "Dis la chose que tu aimerais que je fasse plus souvent.",
+  "Dis le souvenir de nous deux qui te fait toujours sourire.",
+  "Dis une qualité que tu as remarquée chez moi aujourd'hui.",
+  "Dis une peur que tu as eue pour nous deux dans le passé."
  ],
  "DECKS.chrono.couple.extreme": [
   "Dis la pensée la plus honnête que tu as eue sur nous cette semaine.",
@@ -456,7 +556,13 @@
   "Dis un défi que tu me lancerais sans prévenir.",
   "Dis le moment où tu as su que tu tenais à moi.",
   "Nomme un aveu que tu n'as jamais fait à voix haute.",
-  "Dis le mot qui résume le mieux notre complicité."
+  "Dis le mot qui résume le mieux notre complicité.",
+  "Dis le mot que tu n'oses jamais dire à voix haute.",
+  "Dis ce que tu ressens en ce moment, sans filtre, en dix secondes.",
+  "Dis un projet pour nous deux dans l'année à venir.",
+  "Dis ce que tu voudrais que je comprenne vraiment de toi.",
+  "Dis ce que tu aimerais qu'on fasse exactement à Noël.",
+  "Dis une chose que tu admires chez moi, en la détaillant."
  ],
  "DECKS.deficam.couple.soft": [
   "Montre-moi la boisson que tu prends le matin, et dis-moi pourquoi tu l'aimes.",
@@ -478,7 +584,13 @@
   "Fais un compliment à la caméra, comme si j'étais dans la pièce.",
   "Lance-moi un regard charmeur à travers l'écran pendant cinq secondes.",
   "Murmure « tu me manques » face caméra.",
-  "Mime la façon dont tu me regardes quand je te surprends."
+  "Mime la façon dont tu me regardes quand je te surprends.",
+  "Fais un clin d'œil à la caméra et dis-moi le premier mot qui te vient en me regardant.",
+  "Montre-moi ton endroit préféré de la maison et explique pourquoi.",
+  "Fais une grimace à la caméra, puis dis le plus beau souvenir qu'on a fait ensemble.",
+  "Chante trois secondes de la chanson qui te rappelle notre couple.",
+  "Montre-moi le dernier objet que tu as acheté pour toi, et dis pourquoi.",
+  "Montre une photo de nous deux, puis dis ce que tu as ressenti quand elle a été prise."
  ],
  "DECKS.deficam.couple.hard": [
   "Fais un petit défi de danse face caméra, dix secondes.",
@@ -486,7 +598,13 @@
   "Montre-moi ce que tu fais toujours quand tu penses à moi.",
   "Dis-moi un secret en regardant la caméra, puis ferme les yeux.",
   "Fais semblant d'être interviewé(e) sur notre histoire d'amour.",
-  "Montre un objet qui te rappelle notre premier rendez-vous."
+  "Montre un objet qui te rappelle notre premier rendez-vous.",
+  "Fais un pas de danse à la caméra en me regardant droit dans les yeux, dix secondes.",
+  "Lis à voix haute un message que tu m'as envoyé il y a longtemps.",
+  "Fais un petit discours de dix secondes face caméra sur ce que tu aimes chez moi.",
+  "Montre-moi la chose la plus drôle que tu aies sur ton téléphone.",
+  "Fais une imitation de moi à la caméra, puis dis ce que tu penses de l'original.",
+  "Montre le coin de ta pièce qui te ressemble le plus et explique pourquoi."
  ],
  "DECKS.deficam.couple.extreme": [
   "Lis à la caméra le dernier message que tu m'as envoyé, avec le ton exact.",
@@ -494,7 +612,13 @@
   "Dis-moi la vérité que tu n'oses pas dire de vive voix.",
   "Fais une déclaration d'amour en te filmant, avec un ton très sérieux.",
   "Choisis une chanson et chante-la en entier face caméra, sans musique.",
-  "Dis-moi trois choses que tu veux qu'on fasse dès qu'on se retrouve, d'un seul souffle."
+  "Dis-moi trois choses que tu veux qu'on fasse dès qu'on se retrouve, d'un seul souffle.",
+  "Fais un aveu à la caméra en moins de trente secondes.",
+  "Montre le dernier message que tu as reçu de quelqu'un que tu aimes, et lis-le à voix haute.",
+  "Lis à la caméra une chose que tu n'as jamais dite à voix haute sur nous.",
+  "Regarde la caméra cinq secondes sans bouger, puis dis ce que tu veux me dire.",
+  "Fais un mini-défi de vingt secondes que je choisis en silence, sans tricher.",
+  "Dis à la caméra ce que tu voudrais qu'on fasse ensemble avant la fin de l'année."
  ],
  "DECKS.jamais.couple.soft": [
   "Je n'ai jamais oublié notre premier café ensemble.",
@@ -542,7 +666,15 @@
   "Lis-moi une phrase d'un livre, avec la voix la plus douce possible.",
   "Donne-moi trois raisons de rire ce soir.",
   "Dis-moi quelle chanson te fait penser à ma voix.",
-  "Propose un endroit où on ira ensemble la prochaine fois, et défends-le."
+  "Propose un endroit où on ira ensemble la prochaine fois, et défends-le.",
+  "Prends ma main et reste silencieux(se) pendant quinze secondes.",
+  "Donne-moi un bisou sur la joue, puis dis pourquoi tu l'as fait.",
+  "Masse-moi les épaules pendant trente secondes.",
+  "Raconte-moi la première pensée que tu as eue en me voyant aujourd'hui.",
+  "Fais-moi deviner un souvenir de nous, sans le nommer.",
+  "Écris une dédicace sur un coin de table, en guise de cadeau pour moi.",
+  "Danse avec moi quinze secondes sur la musique de ton choix.",
+  "Prends une photo de nous deux, et choisis le meilleur angle."
  ],
  "DECKS.aov.presentiel.couple.hot.action": [
   "Fais-moi un compliment en chuchotant, puis attends ma réaction.",
@@ -550,7 +682,13 @@
   "Dis-moi ce que tu as pensé quand tu m'as vu(e) pour la première fois.",
   "Fais semblant de me séduire avec une réplique de film.",
   "Pose ta main sur la mienne et dis-moi ce que tu ressens.",
-  "Dis-moi trois choses que tu voudrais qu'on fasse ensemble, en te rapprochant de moi."
+  "Dis-moi trois choses que tu voudrais qu'on fasse ensemble, en te rapprochant de moi.",
+  "Chuchote-moi un secret de ta journée au creux de l'oreille.",
+  "Fais-moi un compliment sans dire un seul mot, uniquement avec un geste.",
+  "Mets une chanson et invite-moi à danser pendant une minute.",
+  "Enlace-moi et dis-moi trois choses que tu aimes chez moi.",
+  "Fais-moi rire sans me toucher pendant trente secondes.",
+  "Fais-moi une déclaration en choisissant un mot de la pièce."
  ],
  "DECKS.aov.presentiel.couple.hard.action": [
   "Choisis une tenue pour moi pour la soirée, sans discuter.",
@@ -558,45 +696,51 @@
   "Regarde-moi dans les yeux sans détourner le regard pendant une minute.",
   "Laisse-moi choisir ton prochain défi, et accepte-le.",
   "Dis-moi une chose que tu n'as jamais osé me demander.",
-  "Fais-moi deviner un secret, sans répondre à mes questions pendant deux minutes."
+  "Fais-moi deviner un secret, sans répondre à mes questions pendant deux minutes.",
+  "Dis-moi ce que tu ressens pour nous deux en me regardant droit dans les yeux.",
+  "Choisis une chose que tu veux qu'on fasse ensemble demain, et défends-la.",
+  "Laisse-moi choisir ta prochaine tenue pour la soirée, sans protester.",
+  "Passe un coup de fil à quelqu'un de ton choix et dis-lui quelque chose de gentil devant moi.",
+  "Raconte un moment où tu as eu peur pour nous, en détail.",
+  "Pose ta tête sur mon épaule pendant une minute, sans parler."
  ],
  "DECKS.sport.distance.soft": [
-  "Fais dix pas de danse avec moi sur un rythme lent.",
-  "Fais trois squats en me racontant ta journée.",
-  "Tiens la position de la planche pendant vingt secondes, en riant.",
+  "Fais dix pas de danse face caméra sur un rythme lent.",
+  "Fais trois squats en racontant ta journée à la caméra.",
+  "Tiens la planche pendant vingt secondes, en riant devant la caméra.",
   "Fais dix jumping jacks en comptant à voix haute.",
-  "Fais le tour de la pièce en sautillant, les yeux fermés.",
-  "Fais une pompe pour chaque prénom de la pièce.",
+  "Fais le tour de ta pièce en sautillant, caméra allumée.",
+  "Fais une pompe pour chaque prénom des personnes présentes dans l'appel.",
   "Fais dix squats en chantant le refrain de ta chanson préférée.",
-  "Fais une position de chaise contre le mur pendant vingt secondes.",
-  "Fais cinq pompes en alternant les bras devant le groupe.",
+  "Tiens la position de la chaise contre le mur pendant vingt secondes.",
+  "Fais cinq pompes en alternant les bras, en regardant la caméra.",
   "Fais un parcours de trois sauts sur place sans toucher le sol avec les talons.",
-  "Fais un tour de table en levant les genoux.",
-  "Tiens une planche pendant dix secondes en racontant ta journée."
+  "Fais un tour de ta pièce en levant les genoux.",
+  "Tiens une planche pendant dix secondes en racontant ta dernière sortie."
  ],
  "DECKS.sport.distance.hot": [
-  "Fais un défi de danse à deux pendant trente secondes.",
-  "Fais un tour de la pièce en portant un coussin sur la tête.",
-  "Fais le plus de pompes possible en vingt secondes.",
-  "Fais un slalom entre les chaises sans toucher les dossiers.",
-  "Imite un athlète olympique pendant dix secondes, les autres devinent le sport.",
-  "Reste sur une jambe pendant trente secondes en chantant."
+  "Fais un défi de danse de trente secondes face caméra, sur la musique que le groupe choisit.",
+  "Fais une course sur place de trente secondes, caméra allumée.",
+  "Fais dix pompes en t'arrêtant pour dire un compliment à voix haute entre chaque.",
+  "Fais cinq burpees, puis lis à voix haute le dernier message que tu as envoyé.",
+  "Fais un slalom autour de ta chaise sans toucher le dossier, caméra allumée.",
+  "Imite un athlète olympique pendant dix secondes, les autres devinent le sport."
  ],
  "DECKS.sport.distance.hard": [
   "Fais vingt squats avant de répondre à la prochaine question.",
-  "Fais une course sur place de trente secondes contre la personne de ton choix.",
-  "Tiens une chaise à bout de bras pendant quinze secondes.",
-  "Fais dix pompes en t'arrêtant pour dire un compliment entre chaque.",
-  "Tente le grand écart, sans forcer, devant le groupe.",
-  "Fais cinq burpees, puis lis à voix haute le dernier message que tu as envoyé."
- ],
- "DECKS.sport.distance.extreme": [
-  "Fais un défi de vingt secondes où tu tiens la pose la plus folle.",
-  "Porte deux verres pleins jusqu'à la table sans les renverser.",
+  "Tiens une chaise à bout de bras pendant quinze secondes, caméra allumée.",
+  "Fais un défi de vingt secondes où tu tiens la pose la plus folle de ta pièce.",
   "Fais trente jumping jacks sans t'arrêter pendant que les autres comptent.",
   "Réalise un enchaînement de trois mouvements imposé par le groupe.",
-  "Fais un tour de la pièce en marche arrière, avec un gage à la fin.",
-  "Tiens la planche jusqu'à ce que quelqu'un rie."
+  "Reste sur une jambe pendant trente secondes en chantant."
+ ],
+ "DECKS.sport.distance.extreme": [
+  "Tente le grand écart, sans forcer, et montre-le à la caméra.",
+  "Tiens la planche jusqu'à ce que quelqu'un rie dans l'appel.",
+  "Fais un tour de ta pièce en marche arrière, avec un gage à la fin.",
+  "Fais le plus de pompes possible en vingt secondes, caméra allumée.",
+  "Porte un verre plein jusqu'à la fenêtre sans le renverser, caméra allumée.",
+  "Fais un tour de table virtuel : dis un mot doux à chaque personne de l'appel."
  ],
  "DECKS.sport.presentiel.soft": [
   "Fais dix pas de danse avec moi sur un rythme lent.",
@@ -642,6 +786,46 @@
   "Fais un vocal de dix secondes où tu imites le bruit de la pluie qui tombe sur nous.",
   "Envoie-moi une recette que tu aimerais qu'on prépare ensemble, avec le nom en majuscules.",
   "Envoie-moi un selfie avec une grimace ridicule et explique-la.",
-  "Envoie-moi le titre d'une chanson qui te fait penser à moi, sans rien ajouter."
+  "Envoie-moi le titre d'une chanson qui te fait penser à moi, sans rien ajouter.",
+  "Envoie-moi un message vocal où tu me racontes ta journée en trois mots.",
+  "Envoie-moi une photo de ta pièce préférée de la maison.",
+  "Recommande-moi une série et explique-moi pourquoi elle te plaît.",
+  "Envoie-moi un emoji qui te représente aujourd'hui, et explique-le.",
+  "Dis-moi au téléphone une chose que tu ne m'as jamais dite par message.",
+  "Choisis une chanson pour moi et envoie-la-moi avec un petit mot."
+ ],
+ "FAM.aov.distance.action": [
+  "Envoie une photo de toi avec ta plus belle grimace de famille.",
+  "Envoie un vocal où tu imites le ton d'un parent.",
+  "Raconte en vocal une anecdote de famille que tout le monde connaît.",
+  "Envoie la plus vieille photo de toi que tu as, et raconte-la.",
+  "Enregistre un vocal de vingt secondes où tu chantes une comptine d'enfance.",
+  "Envoie à la famille une photo de ton petit-déjeuner, avec un commentaire drôle.",
+  "Fais une vidéo de cinq secondes où tu montres ta pièce préférée de la maison.",
+  "Envoie un compliment à la personne qui t'a appris quelque chose, par message.",
+  "Envoie une devinette de famille à tout le groupe.",
+  "Lis à voix haute le dernier message de la famille, avec le ton exact.",
+  "Fais une imitation d'un membre de la famille en vocal.",
+  "Envoie une photo de la chose la plus bizarre de ton frigo.",
+  "Enregistre-toi en train de raconter ta meilleure blague de famille.",
+  "Envoie une photo de ton visage le plus sérieux.",
+  "Dis à la famille ce que tu admires chez eux, en vocal."
+ ],
+ "FAM.aov.presentiel.action": [
+  "Fais une imitation d'un membre de la famille, les autres devinent qui c'est.",
+  "Fais un câlin à la personne à ta droite, en disant pourquoi tu l'aimes.",
+  "Mime un plat de la famille, les autres devinent lequel.",
+  "Fais un petit discours de deux phrases sur la personne à ta gauche.",
+  "Fais le tour de la table en disant un compliment à chacun.",
+  "Imite la démarche de la personne la plus âgée de la pièce.",
+  "Fais un gâteau imaginaire en mimant chaque étape, sans parler.",
+  "Donne une bise à la personne de ton choix, et raconte un souvenir avec elle.",
+  "Chante la comptine la plus connue de la famille, seul(e).",
+  "Raconte à voix haute ta plus belle bêtise de famille, sans rire.",
+  "Fais dix pas de danse avec la personne qui est à côté de toi.",
+  "Prends un objet de la maison et explique-le comme si c'était un trésor.",
+  "Fais semblant de présenter le journal télévisé de la famille, en une minute.",
+  "Mime la recette préférée de la famille, et laisse les autres deviner.",
+  "Fais la voix d'un grand-parent, pendant vingt secondes."
  ]
 }
