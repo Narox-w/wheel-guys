@@ -402,6 +402,7 @@ button, .btn, .chip, .cta-pink { min-height: 44px; }
 .uc-board th { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9aa3b2; }
 .uc-board .num { text-align: center; }
 .uc-tag { display: inline-block; min-width: 30px; font-size: 0.75rem; color: #9aa3b2; font-weight: 700; }
+.uc-timer { font-weight: 700; color: #ffd84d; font-variant-numeric: tabular-nums; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -1865,8 +1866,8 @@ function ucCheckEnd() {
     if (alive.length === 1) return "white"; // Mr. White reste seul
     return null;
   }
-  // Victoire des intrus dès qu'il ne reste plus qu'1 civil d'avance (ou égalité)
-  if (aliveU >= aliveOther || (alive.length <= 4 && aliveU === aliveOther - 1)) return "undercover";
+  // Victoire des intrus dès l'égalité avec les autres joueurs
+  if (aliveU >= aliveOther) return "undercover";
   return null;
 }
 
@@ -1900,6 +1901,7 @@ function ucRender() {
       <p class="foot-note">${uc.sub === 0 ? "Description 1 sur 2" : "Description 2 sur 2"}</p>
       <p class="uc-big">Chacun dit une chose sur son mot, à voix haute.</p>
       <p class="foot-note">Ne dis pas le mot. Sois clair, mais pas trop précis.</p>${ownWordLine()}
+      <p class="uc-timer" id="ucTimer"></p>
       <ol class="uc-list">${order.map((p, i) => `<li>${i === 0 ? "Commence : " : ""}${escHtml(p.name)}</li>`).join("")}</ol>
       <button class="cta-pink" data-act="vote">${uc.sub === 0 ? "Deuxième description" : "Passer au vote"}</button>
     </div>`;
@@ -1943,6 +1945,22 @@ function ucRender() {
       `<button class="cta-pink" data-act="again">Nouvelle manche</button><button class="btn sec" data-act="menu">Retour aux jeux</button>`);
   }
   box.innerHTML = html;
+  clearInterval(ucTimerId); ucTimerId = null;
+  if (uc.phase === "describe") ucTickTimer();
+}
+
+let ucTimerId = null;
+function ucTickTimer() {
+  const key = uc.round + "-" + uc.sub;
+  if (uc.tKey !== key) { uc.tKey = key; uc.deadline = Date.now() + 60000; }
+  const tick = () => {
+    const el = $("ucTimer"); if (!el) return;
+    const s = Math.max(0, Math.ceil((uc.deadline - Date.now()) / 1000));
+    el.textContent = s ? `⏱ ${s} s` : "Temps écoulé !";
+    if (!s) { clearInterval(ucTimerId); ucTimerId = null; sfx("out"); }
+  };
+  tick();
+  ucTimerId = setInterval(tick, 500);
 }
 
 $("ucBody").onclick = e => {
